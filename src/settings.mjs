@@ -44,7 +44,7 @@ const paletteSelect = (mode, title) => ({
 const themedColour = (id, title, key) => ({
   id,
   title,
-  description: 'Leave untouched to follow the palette; reset to go back to it. A custom colour is not contrast-checked.',
+  description: 'Follows the palette until you pick one. Reset to go back.',
   type: 'variable-themed-color',
   format: 'hex',
   opacity: false,
@@ -64,7 +64,7 @@ const headingSection = (n) => [
   {
     id: `el-h${n}-custom`,
     title: `H${n} colour`,
-    description: 'Leave untouched to follow the palette; reset to go back to it. A custom colour is not contrast-checked.',
+    description: 'Follows the palette until you pick one. Reset to go back.',
     type: 'variable-themed-color',
     format: 'hex',
     opacity: false,
@@ -74,7 +74,7 @@ const headingSection = (n) => [
   {
     id: `el-h${n}-size`,
     title: `H${n} size`,
-    description: n <= 3 ? 'In em (1 = body text). Shrinks a little on phones.' : 'In em (1 = body text).',
+    description: n <= 3 ? '1 is body size. A little smaller on phones.' : '1 is body size.',
     type: 'variable-number-slider',
     default: DEFAULT_SIZES[n],
     min: 0.8,
@@ -85,7 +85,7 @@ const headingSection = (n) => [
   {
     id: `el-h${n}-font`,
     title: `H${n} font`,
-    description: "Font name, e.g. Poppins. Empty = the pairing's heading font. Fonts not bundled with the theme only show on devices that have them.",
+    description: "Empty uses the pairing's font. Any other font shows only where it is installed.",
     type: 'variable-text',
     default: '',
   },
@@ -128,7 +128,7 @@ export const SETTINGS = {
     {
       id: 'el-accent-obsidian',
       title: "Use Obsidian's accent colour",
-      description: "Off: the palette's accent (contrast-checked). On: the colour from Settings → Appearance → Accent color, which is not contrast-checked.",
+      description: "Off: the palette's accent. On: the one in Settings → Appearance.",
       type: 'class-toggle',
       default: false,
     },
@@ -140,7 +140,7 @@ export const SETTINGS = {
     {
       id: 'file-line-width',
       title: 'Line width',
-      description: 'Width of the text column in pixels. Only applies when Settings → Editor → "Readable line length" is on.',
+      description: 'Applies when Readable line length is on.',
       type: 'variable-number-slider',
       default: 700,
       min: 480,
@@ -150,23 +150,23 @@ export const SETTINGS = {
     },
 
     { id: 'el-effects', title: 'Effects', type: 'heading', level: 1, collapsed: false },
-    { id: 'el-glow', title: 'Heading glow', description: 'On by default; softer in light mode.', type: 'class-toggle', default: true },
+    { id: 'el-glow', title: 'Heading glow', type: 'class-toggle', default: true },
     { id: 'el-ombre-page', title: 'Ombre page fade (dark mode)', type: 'class-toggle', default: false },
-    { id: 'el-ombre-headings', title: 'Ombre gradient headings (dark mode, H1–H2)', type: 'class-toggle', default: false },
+    { id: 'el-ombre-headings', title: 'Ombre headings (dark mode)', type: 'class-toggle', default: false },
 
     { id: 'el-fonts-heading', title: 'Fonts', type: 'heading', level: 1, collapsed: false },
     {
       id: 'el-fonts',
       title: 'Font pairing',
-      description: "Bundled, so every device matches. Obsidian's Settings → Appearance font fields override these when filled in.",
+      description: "They come with the theme, so every device matches. Fonts set in Settings → Appearance take over.",
       type: 'class-select',
       allowEmpty: false,
       default: 'el-fonts-a',
       options: [
         { label: 'A — Atkinson Hyperlegible Next + Mono', value: 'el-fonts-a' },
         { label: 'B — Poppins + JetBrains Mono', value: 'el-fonts-b' },
-        { label: 'C — Inter + EL Mono C (IBM Plex Mono, renamed)', value: 'el-fonts-c' },
-        { label: 'D — Atkinson Hyperlegible Next (both)', value: 'el-fonts-d' },
+        { label: 'C — Inter + EL Mono (from IBM Plex Mono)', value: 'el-fonts-c' },
+        { label: 'D — Atkinson Hyperlegible Next', value: 'el-fonts-d' },
       ],
     },
 

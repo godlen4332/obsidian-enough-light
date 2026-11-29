@@ -158,11 +158,17 @@ Public listing: not in community-css-themes.json as of 2026-11-27 08:25 UTC; nex
   wider than a phone in this theme's wide font. 50-components.css sets overflow-wrap: anywhere on both.
   Proof: mock-up at 360px, old scrollWidth 362 > 360, new 360. Test pins it.
 
-## Open (2026-11-27 06:31, at compact)
-- iOS: Obsidian flashed "error while loading" after 0.0.15 synced; Sean couldn't read it. Unknown whether theme or
-  a plugin. Next: Sean force-quits and reopens Obsidian on the iPhone; if it shows again, screen-record or
-  screenshot it. A CSS theme rarely raises a load error (a half-synced theme.css can).
-- Sean to check on iPhone: theme page and Style Settings no longer scroll sideways; top line says 0.0.15.
-- Sean to check on Mac: palette picker + samples read as one card (0.0.12).
+## 0.0.16 (2026-11-29)
+- README rewritten in Cutaway's shape (title with tagline, "The name.", Principles, then plain sections) and cut
+  to what a reader needs: no ratios, file names, scripts or Develop section (Sean: "superfluous… technical
+  details not needed"). No tables (they scroll sideways on the iPhone theme page).
+- Style Settings text shortened to one plain sentence or none; font option C relabelled
+  "Inter + EL Mono (from IBM Plex Mono)". Ids, values and defaults unchanged, so saved settings carry over.
+
+## Open (2026-11-29)
+- The iOS/Mac "error while loading" was Style Settings 1.0.9 failing on a Style Settings tab left open in the
+  workspace (an unloaded tab has no setSettings). Fix: close that tab. Mac confirmed (workspace.json 06:09 has
+  none); iPhone not yet confirmed.
+- Sean to check: iPhone no sideways scroll, top line says 0.0.16; Mac palette picker + samples as one card.
 - Decided: colour pickers apply on Save (Style Settings behaviour), live with it. iPhone gets the theme via
   Obsidian Sync (Themes and snippets on), not BRAT. Size warning accepted.
