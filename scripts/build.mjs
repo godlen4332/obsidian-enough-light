@@ -36,13 +36,27 @@ export function settingsBlock() {
 }
 
 // ---------- Palette variables ----------
+// Raised edge and text glow, the same recipe as the eye-test page Sean rated
+// (2026-12-05), so what he picked there is what he gets: the edge offset grows
+// with textRaise; the glow is the text's own colour, faded.
+export function textShadows(p) {
+  const r = p.textRaise ?? 0, g = p.textGlow ?? 0, o = +(0.5 + r).toFixed(2), f = (x) => +x.toFixed(2);
+  const raise = r > 0 ? (p.mode === 'dark'
+    ? `0 -${o}px 0 rgba(255, 244, 224, ${f(0.28 * r)}), 0 ${f(o * 1.5)}px ${o}px rgba(0, 0, 0, ${f(0.7 * r)})`
+    : `-${o}px -${o}px 0 rgba(255, 255, 255, ${f(0.9 * r)}), ${o}px ${o}px ${o}px rgba(70, 35, 0, ${f(0.35 * r)})`) : '';
+  const glow = g > 0 ? `0 0 ${f(0.2 + 0.4 * g)}em ${p.text}${Math.round(0.65 * g * 255).toString(16).padStart(2, '0')}` : '';
+  return { raise, text: [raise, glow].filter(Boolean).join(', ') };
+}
 export function paletteVars(p) {
-  const skip = new Set(['id', 'name', 'mode', 'isDefault', 'ombre', 'glow']);
+  const skip = new Set(['id', 'name', 'mode', 'isDefault', 'ombre', 'glow', 'textGlow', 'textRaise']);
   const lines = Object.entries(p)
     .filter(([k]) => !skip.has(k))
     .map(([k, v]) => `  --el-${kebab(k)}: ${v};`);
   lines.push(`  --el-on-accent: ${onAccent(p)};`);
   lines.push(`  --el-glow: ${p.glow};`);
+  const { raise, text } = textShadows(p);
+  if (raise) lines.push(`  --el-raise-p: ${raise};`);
+  if (text) lines.push(`  --el-text-shadow-p: ${text};`);
   if (p.ombre) {
     lines.push(`  --el-ombre-page-from: ${p.ombre.pageFrom};`, `  --el-ombre-page-to: ${p.ombre.pageTo};`);
     lines.push(`  --el-ombre-h1-a: ${p.ombre.h1[0]};`, `  --el-ombre-h1-b: ${p.ombre.h1[1]};`);

@@ -13,6 +13,12 @@
 //   today           the note-toolbar "Today" button colour (colour only — design §12)
 //   glow            heading glow strength (0–1)
 //   ombre           dark only: page fade ends and gradient-heading ends (design §11)
+//
+// Optional (palettes from Sean's 2026-12-05 eye tests; the others leave them out and nothing changes):
+//   textWeight      body text weight (400 or 600: the bundled faces)
+//   headWeight      one weight for every heading level (the per-level weight menu still wins)
+//   textGlow        body text glow in the text's own colour (0–1)
+//   textRaise       raised edge on text and headings (0–1; light pages keep 0, flat)
 
 export const REQUIRED_KEYS = [
   'bg', 'bg2', 'text', 'muted', 'border',
@@ -62,6 +68,29 @@ export const PALETTES = [
     toolbar: '#e8f3f1', toolbarText: '#0b3e38', today: '#a3289e',
     glow: 0.3,
   },
+  {
+    // Sean's eye tests (2026-12-05): Honey page, rich rust text at 8:1 with a soft glow;
+    // headings redder and darker than the text (wine, walnut, plum, olive-gold), weight 600, no heading glow.
+    id: 'honeyrust', name: 'Honey Rust', mode: 'light', isDefault: false,
+    bg: '#faf6ec', bg2: '#f3ecd9', text: '#823303', muted: '#7e594a', border: '#d8d2c1',
+    h1: '#7a0d29', h2: '#5f3601', h3: '#6b2860', h4: '#584404', h5: '#6d3e2a', h6: '#715244',
+    link: '#991a36', accent: '#a24102',
+    tagBg: '#f6d3c5', tagFg: '#7e3000', calloutBg: '#f3ecdb', codeBg: '#f3eee0', selection: '#eec489',
+    toolbar: '#efcc83', toolbarText: '#5f320e', today: '#a21d11',
+    glow: 0, textWeight: 400, headWeight: 600, textGlow: 0.3, textRaise: 0,
+  },
+  {
+    // Sean's eye tests (2026-12-05): deep butter page, red-brown text at 7:1, weight 600, soft glow;
+    // headings redder (crimson, walnut, plum, gold), weight 700, glowing. Side surfaces are PALER than
+    // the page so text keeps 7:1 on them.
+    id: 'deepbutter', name: 'Deep Butter', mode: 'light', isDefault: false,
+    bg: '#fbe9b0', bg2: '#fef3d2', text: '#783c29', muted: '#7c6056', border: '#d9c585',
+    h1: '#a2001e', h2: '#744b05', h3: '#8c2e7d', h4: '#705706', h5: '#6a463a', h6: '#70564f',
+    link: '#9e203a', accent: '#a24102',
+    tagBg: '#fdbfab', tagFg: '#762405', calloutBg: '#fff2c8', codeBg: '#fcf0ca', selection: '#e2b77d',
+    toolbar: '#efcc83', toolbarText: '#5f320e', today: '#a21d11',
+    glow: 0.29, textWeight: 600, headWeight: 700, textGlow: 0.3, textRaise: 0,
+  },
   // ---------- DARK ----------
   {
     id: 'arcane', name: 'Arcane', mode: 'dark', isDefault: true,
@@ -93,5 +122,29 @@ export const PALETTES = [
     toolbar: '#2c1f16', toolbarText: '#f2c35b', today: '#f08a4b',
     glow: 0.5,
     ombre: { pageFrom: '#1f1611', pageTo: '#2a1410', h1: ['#f2c35b', '#f08a4b'], h2: ['#f08a4b', '#e88aa0'] },
+  },
+  {
+    // Sean's eye tests (2026-12-05), his first dark 5/5: coral text at 9:1, weight 600, soft glow,
+    // slightly raised; headings brighter and more golden than the text (peach, gold, rose), weight 700.
+    id: 'espresso', name: 'Espresso', mode: 'dark', isDefault: false,
+    bg: '#1e130a', bg2: '#27190e', text: '#fe9b9b', muted: '#af8483', border: '#3d2c1e',
+    h1: '#ffcd9d', h2: '#fed260', h3: '#ffbec1', h4: '#f2cd71', h5: '#d89d9c', h6: '#b7908f',
+    link: '#f2b057', accent: '#f47a7d',
+    tagBg: '#3f1c1d', tagFg: '#fda6a5', calloutBg: '#28180b', codeBg: '#26180d', selection: '#5d2628',
+    toolbar: '#2c1c0e', toolbarText: '#fed260', today: '#ffcd9d',
+    glow: 0.26, textWeight: 600, headWeight: 700, textGlow: 0.3, textRaise: 0.25,
+    ombre: { pageFrom: '#1e130a', pageTo: '#25120b', h1: ['#ffcd9d', '#fed260'], h2: ['#fed260', '#ffbec1'] },
+  },
+  {
+    // Sean's eye tests (2026-12-05), rated 5/5 pleasing and easy: peach text at 9:1, weight 600, faint
+    // glow, slightly raised; headings strong gold and rose, weight 600, faint glow.
+    id: 'burgundy', name: 'Burgundy', mode: 'dark', isDefault: false,
+    bg: '#231115', bg2: '#2c171b', text: '#fe9f6e', muted: '#af8672', border: '#43292e',
+    h1: '#febd4e', h2: '#f8c212', h3: '#ffaba0', h4: '#eebc2b', h5: '#d9a184', h6: '#b89380',
+    link: '#f3b158', accent: '#ef8449',
+    tagBg: '#421f0d', tagFg: '#feac83', calloutBg: '#2e151b', codeBg: '#2b151a', selection: '#5d2d12',
+    toolbar: '#32191f', toolbarText: '#f8c212', today: '#febd4e',
+    glow: 0.1, textWeight: 600, headWeight: 600, textGlow: 0.15, textRaise: 0.25,
+    ombre: { pageFrom: '#231115', pageTo: '#27111d', h1: ['#febd4e', '#f8c212'], h2: ['#f8c212', '#ffaba0'] },
   },
 ];

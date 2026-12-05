@@ -39,9 +39,9 @@ from_static() { # dir file family weight style
 
 rm -f "$OUT"/*.woff2
 
-from_variable atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext[wght].ttf'        'Atkinson Hyperlegible Next' normal '' 400 700 800
+from_variable atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext[wght].ttf'        'Atkinson Hyperlegible Next' normal '' 400 600 700 800
 from_variable atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext-Italic[wght].ttf' 'Atkinson Hyperlegible Next' italic '' 400 700
-from_variable atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono[wght].ttf'        'Atkinson Hyperlegible Mono' normal '' 400 700
+from_variable atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono[wght].ttf'        'Atkinson Hyperlegible Mono' normal '' 400 600 700 800
 from_variable atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono-Italic[wght].ttf' 'Atkinson Hyperlegible Mono' italic '' 400 700
 from_variable jetbrainsmono 'JetBrainsMono[wght].ttf'        'JetBrains Mono' normal '' 400 700
 from_variable jetbrainsmono 'JetBrainsMono-Italic[wght].ttf' 'JetBrains Mono' italic '' 400 700

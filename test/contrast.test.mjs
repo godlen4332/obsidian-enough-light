@@ -12,11 +12,21 @@ test('contrast() matches known WCAG values', () => {
 });
 
 // Sean, 2026-11-08: four light palettes (Honey, Slate, Sage, Daylight), three dark.
-test('seven palettes, four light and three dark, unique ids', () => {
-  assert.equal(PALETTES.length, 7);
-  assert.equal(PALETTES.filter(p => p.mode === 'light').length, 4, 'light');
-  assert.equal(PALETTES.filter(p => p.mode === 'dark').length, 3, 'dark');
-  assert.equal(new Set(PALETTES.map(p => p.id)).size, 7);
+// 2026-12-05: plus his eye-test palettes, Honey Rust and Deep Butter (light), Espresso and Burgundy (dark).
+test('eleven palettes, six light and five dark, unique ids', () => {
+  assert.equal(PALETTES.length, 11);
+  assert.equal(PALETTES.filter(p => p.mode === 'light').length, 6, 'light');
+  assert.equal(PALETTES.filter(p => p.mode === 'dark').length, 5, 'dark');
+  assert.equal(new Set(PALETTES.map(p => p.id)).size, 11);
+});
+
+test('optional text settings stay in range (weights must be bundled faces)', () => {
+  for (const p of PALETTES) {
+    if (p.textWeight !== undefined) assert.ok([400, 600].includes(p.textWeight), `${p.id}.textWeight`);
+    if (p.headWeight !== undefined) assert.ok([600, 700, 800].includes(p.headWeight), `${p.id}.headWeight`);
+    for (const k of ['textGlow', 'textRaise']) if (p[k] !== undefined) assert.ok(p[k] >= 0 && p[k] <= 1, `${p.id}.${k}`);
+    if (p.mode === 'light') assert.ok(!p.textRaise, `${p.id}: light pages stay flat`);
+  }
 });
 
 test('exactly one default per mode: Honey (light), Arcane (dark)', () => {

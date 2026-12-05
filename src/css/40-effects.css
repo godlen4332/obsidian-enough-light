@@ -1,16 +1,34 @@
 /* ==========================================================================
-   40 · Effects — glow (headings only) and ombre (dark only). Design §4, §5.
+   40 · Effects — heading glow, body-text glow and raised edge, ombre (dark only). Design §4, §5.
    Glow colour follows the heading's ACTUAL colour (custom or palette), at the
    palette's strength. Letters stay solid; the glow sits behind them.
    ========================================================================== */
 body.el-glow {
-  --el-glow-h1: 0 0 0.45em color-mix(in srgb, var(--h1-color) calc(var(--el-glow-strength, var(--el-glow)) * 100%), transparent);
-  --el-glow-h2: 0 0 0.45em color-mix(in srgb, var(--h2-color) calc(var(--el-glow-strength, var(--el-glow)) * 100%), transparent);
-  --el-glow-h3: 0 0 0.4em color-mix(in srgb, var(--h3-color) calc(var(--el-glow-strength, var(--el-glow)) * 100%), transparent);
-  --el-glow-h4: 0 0 0.35em color-mix(in srgb, var(--h4-color) calc(var(--el-glow-strength, var(--el-glow)) * 90%), transparent);
-  --el-glow-h5: 0 0 0.35em color-mix(in srgb, var(--h5-color) calc(var(--el-glow-strength, var(--el-glow)) * 80%), transparent);
-  --el-glow-h6: 0 0 0.35em color-mix(in srgb, var(--h6-color) calc(var(--el-glow-strength, var(--el-glow)) * 70%), transparent);
+  --el-glow-h1: var(--el-raise), 0 0 0.45em color-mix(in srgb, var(--h1-color) calc(var(--el-glow-strength, var(--el-glow)) * 100%), transparent);
+  --el-glow-h2: var(--el-raise), 0 0 0.45em color-mix(in srgb, var(--h2-color) calc(var(--el-glow-strength, var(--el-glow)) * 100%), transparent);
+  --el-glow-h3: var(--el-raise), 0 0 0.4em color-mix(in srgb, var(--h3-color) calc(var(--el-glow-strength, var(--el-glow)) * 100%), transparent);
+  --el-glow-h4: var(--el-raise), 0 0 0.35em color-mix(in srgb, var(--h4-color) calc(var(--el-glow-strength, var(--el-glow)) * 90%), transparent);
+  --el-glow-h5: var(--el-raise), 0 0 0.35em color-mix(in srgb, var(--h5-color) calc(var(--el-glow-strength, var(--el-glow)) * 80%), transparent);
+  --el-glow-h6: var(--el-raise), 0 0 0.35em color-mix(in srgb, var(--h6-color) calc(var(--el-glow-strength, var(--el-glow)) * 70%), transparent);
 }
+/* --- Body text: weight, glow and raised edge (Sean's eye tests, 2026-12-05).
+   Only palettes that set them change anything: --el-text-weight, and the
+   shadows the build makes from textGlow/textRaise (--el-text-shadow-p, --el-raise-p).
+   Obsidian makes bold = --font-weight + --bold-modifier, so bold stays bolder. --- */
+body {
+  --el-text-shadow: var(--el-text-shadow-p, none);
+  --el-raise: var(--el-raise-p, 0 0 0 transparent);
+}
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  --font-weight: var(--el-text-weight, var(--font-normal));
+  --bold-weight: calc(var(--font-weight) + var(--bold-modifier));
+  font-weight: var(--font-weight);
+  text-shadow: var(--el-text-shadow);
+}
+/* Headings never inherit the body glow (wrong colour); with heading glow off they keep only the raised edge. */
+:is(.markdown-rendered :is(h1, h2, h3, h4, h5, h6), .HyperMD-header, .inline-title) { text-shadow: var(--el-raise); }
+
 body.el-glow .markdown-rendered h1, body.el-glow .HyperMD-header-1, body.el-glow .inline-title { text-shadow: var(--el-glow-h1); }
 body.el-glow .markdown-rendered h2, body.el-glow .HyperMD-header-2 { text-shadow: var(--el-glow-h2); }
 body.el-glow .markdown-rendered h3, body.el-glow .HyperMD-header-3 { text-shadow: var(--el-glow-h3); }
