@@ -1,4 +1,4 @@
-/* Enough Light 0.0.16 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
+/* Enough Light 0.0.17 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
 
 /* Bundled fonts, embedded below under the SIL Open Font License 1.1 (https://openfontlicense.org).
    Full licence texts: https://github.com/godlen4332/obsidian-enough-light/tree/master/fonts/licenses
@@ -17,7 +17,7 @@ settings:
   - id: el-about
     type: info-text
     markdown: true
-    description: 'Enough Light 0.0.16 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
+    description: 'Enough Light 0.0.17 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
   - id: el-palettes
     title: Palettes
     type: heading
@@ -27,8 +27,14 @@ settings:
     title: Light palette
     type: class-select
     allowEmpty: false
-    default: el-light-honey
+    default: el-light-honeyrust
     options:
+      - label: Honey Rust
+        value: el-light-honeyrust
+      - label: Deep Butter
+        value: el-light-deepbutter
+      - label: Cream Porcelain
+        value: el-light-creamporcelain
       - label: Honey
         value: el-light-honey
       - label: Slate
@@ -37,34 +43,34 @@ settings:
         value: el-light-sage
       - label: Daylight
         value: el-light-daylight
-      - label: Honey Rust
-        value: el-light-honeyrust
-      - label: Deep Butter
-        value: el-light-deepbutter
   - id: el-light-palette-preview
     type: info-text
     markdown: true
-    description: '<div class="el-swatches"><span class="el-sw el-sw-honey"><span class="el-sw-name">Honey</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-slate"><span class="el-sw-name">Slate</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-sage"><span class="el-sw-name">Sage</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-daylight"><span class="el-sw-name">Daylight</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-honeyrust"><span class="el-sw-name">Honey Rust</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-deepbutter"><span class="el-sw-name">Deep Butter</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span></div>'
+    description: '<div class="el-swatches"><span class="el-sw el-sw-honeyrust"><span class="el-sw-name">Honey Rust</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-deepbutter"><span class="el-sw-name">Deep Butter</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-creamporcelain"><span class="el-sw-name">Cream Porcelain</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-honey"><span class="el-sw-name">Honey</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-slate"><span class="el-sw-name">Slate</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-sage"><span class="el-sw-name">Sage</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-daylight"><span class="el-sw-name">Daylight</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span></div>'
   - id: el-dark-palette
     title: Dark palette
     type: class-select
     allowEmpty: false
-    default: el-dark-arcane
+    default: el-dark-espresso
     options:
-      - label: Arcane
-        value: el-dark-arcane
-      - label: Deep Sea
-        value: el-dark-deepsea
-      - label: Ember
-        value: el-dark-ember
       - label: Espresso
         value: el-dark-espresso
       - label: Burgundy
         value: el-dark-burgundy
+      - label: Hearth
+        value: el-dark-hearth
+      - label: Oxblood
+        value: el-dark-oxblood
+      - label: Ember
+        value: el-dark-ember
+      - label: Arcane
+        value: el-dark-arcane
+      - label: Deep Sea
+        value: el-dark-deepsea
   - id: el-dark-palette-preview
     type: info-text
     markdown: true
-    description: '<div class="el-swatches"><span class="el-sw el-sw-arcane"><span class="el-sw-name">Arcane</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-deepsea"><span class="el-sw-name">Deep Sea</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-ember"><span class="el-sw-name">Ember</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-espresso"><span class="el-sw-name">Espresso</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-burgundy"><span class="el-sw-name">Burgundy</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span></div>'
+    description: '<div class="el-swatches"><span class="el-sw el-sw-espresso"><span class="el-sw-name">Espresso</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-burgundy"><span class="el-sw-name">Burgundy</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-hearth"><span class="el-sw-name">Hearth</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-oxblood"><span class="el-sw-name">Oxblood</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-ember"><span class="el-sw-name">Ember</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-arcane"><span class="el-sw-name">Arcane</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span><span class="el-sw el-sw-deepsea"><span class="el-sw-name">Deep Sea</span><span class="el-sw-h1">Heading</span><span class="el-sw-h2">Subheading</span><span class="el-sw-body">Text and <span class="el-sw-link">link</span></span></span></div>'
   - id: el-colours
     title: Accent and text colours
     type: heading
@@ -81,24 +87,24 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#3b3226'
-    default-dark: '#e6e1d6'
+    default-light: '#823303'
+    default-dark: '#fe9b9b'
   - id: el-italic-custom
     title: Italic text colour
     description: Follows the palette until you pick one. Reset to go back.
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#3b3226'
-    default-dark: '#e6e1d6'
+    default-light: '#823303'
+    default-dark: '#fe9b9b'
   - id: el-highlight-custom
     title: Highlight colour (==text==)
     description: Follows the palette until you pick one. Reset to go back.
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#f0dc9c'
-    default-dark: '#2b3a52'
+    default-light: '#eec489'
+    default-dark: '#5d2628'
   - id: el-layout
     title: Layout
     type: heading
@@ -140,16 +146,16 @@ settings:
     description: 'They come with the theme, so every device matches. Fonts set in Settings → Appearance take over.'
     type: class-select
     allowEmpty: false
-    default: el-fonts-a
+    default: el-fonts-d
     options:
+      - label: D — Atkinson Hyperlegible Next (default)
+        value: el-fonts-d
       - label: A — Atkinson Hyperlegible Next + Mono
         value: el-fonts-a
       - label: B — Poppins + JetBrains Mono
         value: el-fonts-b
       - label: C — Inter + EL Mono (from IBM Plex Mono)
         value: el-fonts-c
-      - label: D — Atkinson Hyperlegible Next
-        value: el-fonts-d
   - id: el-headings
     title: Headings
     type: heading
@@ -174,8 +180,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#7a3a10'
-    default-dark: '#5fd3c4'
+    default-light: '#7a0d29'
+    default-dark: '#ffcd9d'
   - id: el-h1-size
     title: H1 size
     description: 1 is body size. A little smaller on phones.
@@ -217,8 +223,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#7d5608'
-    default-dark: '#cf6fd6'
+    default-light: '#5f3601'
+    default-dark: '#fed260'
   - id: el-h2-size
     title: H2 size
     description: 1 is body size. A little smaller on phones.
@@ -260,8 +266,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#4d5c20'
-    default-dark: '#6aa8ff'
+    default-light: '#6b2860'
+    default-dark: '#ffbec1'
   - id: el-h3-size
     title: H3 size
     description: 1 is body size. A little smaller on phones.
@@ -303,8 +309,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#6e4a26'
-    default-dark: '#e0b45e'
+    default-light: '#584404'
+    default-dark: '#f2cd71'
   - id: el-h4-size
     title: H4 size
     description: 1 is body size.
@@ -346,8 +352,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#574e41'
-    default-dark: '#c9c3b6'
+    default-light: '#6d3e2a'
+    default-dark: '#d89d9c'
   - id: el-h5-size
     title: H5 size
     description: 1 is body size.
@@ -389,8 +395,8 @@ settings:
     type: variable-themed-color
     format: hex
     opacity: false
-    default-light: '#62574a'
-    default-dark: '#a8a296'
+    default-light: '#715244'
+    default-dark: '#b7908f'
   - id: el-h6-size
     title: H6 size
     description: 1 is body size.
@@ -448,8 +454,98 @@ settings:
 
 /* ===== Palettes (generated from src/palettes.mjs) ===== */
 
-/* Honey (light, default) */
+/* Honey Rust (light, default) */
 body.theme-light,
+body.theme-light.el-light-honeyrust {
+  --el-bg: #faf6ec;
+  --el-bg2: #f3ecd9;
+  --el-text: #823303;
+  --el-muted: #7e594a;
+  --el-border: #d8d2c1;
+  --el-h1: #7a0d29;
+  --el-h2: #5f3601;
+  --el-h3: #6b2860;
+  --el-h4: #584404;
+  --el-h5: #6d3e2a;
+  --el-h6: #715244;
+  --el-link: #991a36;
+  --el-accent: #a24102;
+  --el-tag-bg: #f6d3c5;
+  --el-tag-fg: #7e3000;
+  --el-callout-bg: #f3ecdb;
+  --el-code-bg: #f3eee0;
+  --el-selection: #eec489;
+  --el-toolbar: #efcc83;
+  --el-toolbar-text: #5f320e;
+  --el-today: #a21d11;
+  --el-text-weight: 600;
+  --el-head-weight: 600;
+  --el-on-accent: #faf6ec;
+  --el-glow: 0;
+  --el-text-shadow-p: 0 0 0.32em #82330332;
+}
+
+/* Deep Butter (light) */
+body.theme-light.el-light-deepbutter {
+  --el-bg: #fbe9b0;
+  --el-bg2: #fef3d2;
+  --el-text: #783c29;
+  --el-muted: #7c6056;
+  --el-border: #d9c585;
+  --el-h1: #a2001e;
+  --el-h2: #744b05;
+  --el-h3: #8c2e7d;
+  --el-h4: #705706;
+  --el-h5: #6a463a;
+  --el-h6: #70564f;
+  --el-link: #9e203a;
+  --el-accent: #a24102;
+  --el-tag-bg: #fdbfab;
+  --el-tag-fg: #762405;
+  --el-callout-bg: #fff2c8;
+  --el-code-bg: #fcf0ca;
+  --el-selection: #e2b77d;
+  --el-toolbar: #efcc83;
+  --el-toolbar-text: #5f320e;
+  --el-today: #a21d11;
+  --el-text-weight: 600;
+  --el-head-weight: 700;
+  --el-on-accent: #fbe9b0;
+  --el-glow: 0.29;
+  --el-text-shadow-p: 0 0 0.32em #783c2932;
+}
+
+/* Cream Porcelain (light) */
+body.theme-light.el-light-creamporcelain {
+  --el-bg: #fef7e1;
+  --el-bg2: #f7edce;
+  --el-text: #833404;
+  --el-muted: #7e5a4a;
+  --el-border: #dcd3b6;
+  --el-h1: #8d081d;
+  --el-h2: #674100;
+  --el-h3: #7a2b6d;
+  --el-h4: #644c00;
+  --el-h5: #6d3f2a;
+  --el-h6: #715244;
+  --el-link: #991b37;
+  --el-accent: #a24102;
+  --el-tag-bg: #fed2bf;
+  --el-tag-fg: #7f3000;
+  --el-callout-bg: #f6edd0;
+  --el-code-bg: #f7efd5;
+  --el-selection: #efc489;
+  --el-toolbar: #efcc83;
+  --el-toolbar-text: #5f320e;
+  --el-today: #a21d11;
+  --el-text-weight: 600;
+  --el-head-weight: 700;
+  --el-on-accent: #fef7e1;
+  --el-glow: 0.2;
+  --el-text-shadow-p: 0 0 0.32em #83340432;
+}
+
+/* Honey (light) */
 body.theme-light.el-light-honey {
   --el-bg: #faf6ec;
   --el-bg2: #f3ecdb;
@@ -557,167 +653,8 @@ body.theme-light.el-light-daylight {
   --el-glow: 0.3;
 }
 
-/* Honey Rust (light) */
-body.theme-light.el-light-honeyrust {
-  --el-bg: #faf6ec;
-  --el-bg2: #f3ecd9;
-  --el-text: #823303;
-  --el-muted: #7e594a;
-  --el-border: #d8d2c1;
-  --el-h1: #7a0d29;
-  --el-h2: #5f3601;
-  --el-h3: #6b2860;
-  --el-h4: #584404;
-  --el-h5: #6d3e2a;
-  --el-h6: #715244;
-  --el-link: #991a36;
-  --el-accent: #a24102;
-  --el-tag-bg: #f6d3c5;
-  --el-tag-fg: #7e3000;
-  --el-callout-bg: #f3ecdb;
-  --el-code-bg: #f3eee0;
-  --el-selection: #eec489;
-  --el-toolbar: #efcc83;
-  --el-toolbar-text: #5f320e;
-  --el-today: #a21d11;
-  --el-text-weight: 600;
-  --el-head-weight: 600;
-  --el-on-accent: #faf6ec;
-  --el-glow: 0;
-  --el-text-shadow-p: 0 0 0.32em #82330332;
-}
-
-/* Deep Butter (light) */
-body.theme-light.el-light-deepbutter {
-  --el-bg: #fbe9b0;
-  --el-bg2: #fef3d2;
-  --el-text: #783c29;
-  --el-muted: #7c6056;
-  --el-border: #d9c585;
-  --el-h1: #a2001e;
-  --el-h2: #744b05;
-  --el-h3: #8c2e7d;
-  --el-h4: #705706;
-  --el-h5: #6a463a;
-  --el-h6: #70564f;
-  --el-link: #9e203a;
-  --el-accent: #a24102;
-  --el-tag-bg: #fdbfab;
-  --el-tag-fg: #762405;
-  --el-callout-bg: #fff2c8;
-  --el-code-bg: #fcf0ca;
-  --el-selection: #e2b77d;
-  --el-toolbar: #efcc83;
-  --el-toolbar-text: #5f320e;
-  --el-today: #a21d11;
-  --el-text-weight: 600;
-  --el-head-weight: 700;
-  --el-on-accent: #fbe9b0;
-  --el-glow: 0.29;
-  --el-text-shadow-p: 0 0 0.32em #783c2932;
-}
-
-/* Arcane (dark, default) */
+/* Espresso (dark, default) */
 body.theme-dark,
-body.theme-dark.el-dark-arcane {
-  --el-bg: #161512;
-  --el-bg2: #1d1c19;
-  --el-text: #e6e1d6;
-  --el-muted: #a8a296;
-  --el-border: #34322c;
-  --el-h1: #5fd3c4;
-  --el-h2: #cf6fd6;
-  --el-h3: #6aa8ff;
-  --el-h4: #e0b45e;
-  --el-h5: #c9c3b6;
-  --el-h6: #a8a296;
-  --el-link: #6aa8ff;
-  --el-accent: #4f8ae6;
-  --el-tag-bg: #2a2235;
-  --el-tag-fg: #d99be0;
-  --el-callout-bg: #1e2321;
-  --el-code-bg: #201f1b;
-  --el-selection: #2b3a52;
-  --el-toolbar: #1d1c19;
-  --el-toolbar-text: #7fd8cc;
-  --el-today: #e0b45e;
-  --el-on-accent: #161512;
-  --el-glow: 0.5;
-  --el-ombre-page-from: #161512;
-  --el-ombre-page-to: #181b22;
-  --el-ombre-h1-a: #5fd3c4;
-  --el-ombre-h1-b: #cf6fd6;
-  --el-ombre-h2-a: #cf6fd6;
-  --el-ombre-h2-b: #6aa8ff;
-}
-
-/* Deep Sea (dark) */
-body.theme-dark.el-dark-deepsea {
-  --el-bg: #0c1424;
-  --el-bg2: #111b30;
-  --el-text: #dde6f2;
-  --el-muted: #9aa8bf;
-  --el-border: #24304a;
-  --el-h1: #7cc4ff;
-  --el-h2: #5fd3c4;
-  --el-h3: #b9a8ff;
-  --el-h4: #e0b45e;
-  --el-h5: #c3cde0;
-  --el-h6: #9aa8bf;
-  --el-link: #7cc4ff;
-  --el-accent: #4a7fd8;
-  --el-tag-bg: #1d2a48;
-  --el-tag-fg: #9cc8ff;
-  --el-callout-bg: #16213a;
-  --el-code-bg: #111b30;
-  --el-selection: #233a63;
-  --el-toolbar: #111c33;
-  --el-toolbar-text: #9cc8ff;
-  --el-today: #e0b45e;
-  --el-on-accent: #0c1424;
-  --el-glow: 0.45;
-  --el-ombre-page-from: #0c1424;
-  --el-ombre-page-to: #1a1735;
-  --el-ombre-h1-a: #7cc4ff;
-  --el-ombre-h1-b: #8f7dff;
-  --el-ombre-h2-a: #5fd3c4;
-  --el-ombre-h2-b: #6aa8ff;
-}
-
-/* Ember (dark) */
-body.theme-dark.el-dark-ember {
-  --el-bg: #1f1611;
-  --el-bg2: #271c15;
-  --el-text: #f0e4d2;
-  --el-muted: #b5a490;
-  --el-border: #3d2d22;
-  --el-h1: #f2c35b;
-  --el-h2: #f08a4b;
-  --el-h3: #e88aa0;
-  --el-h4: #b5c97e;
-  --el-h5: #d8cbb6;
-  --el-h6: #b5a490;
-  --el-link: #f5b15f;
-  --el-accent: #d08a2a;
-  --el-tag-bg: #3a2618;
-  --el-tag-fg: #f2b36b;
-  --el-callout-bg: #2a1d16;
-  --el-code-bg: #261b15;
-  --el-selection: #5a3a1c;
-  --el-toolbar: #2c1f16;
-  --el-toolbar-text: #f2c35b;
-  --el-today: #f08a4b;
-  --el-on-accent: #1f1611;
-  --el-glow: 0.5;
-  --el-ombre-page-from: #1f1611;
-  --el-ombre-page-to: #2a1410;
-  --el-ombre-h1-a: #f2c35b;
-  --el-ombre-h1-b: #f08a4b;
-  --el-ombre-h2-a: #f08a4b;
-  --el-ombre-h2-b: #e88aa0;
-}
-
-/* Espresso (dark) */
 body.theme-dark.el-dark-espresso {
   --el-bg: #1e130a;
   --el-bg2: #27190e;
@@ -791,61 +728,250 @@ body.theme-dark.el-dark-burgundy {
   --el-ombre-h2-b: #ffaba0;
 }
 
+/* Hearth (dark) */
+body.theme-dark.el-dark-hearth {
+  --el-bg: #21130f;
+  --el-bg2: #2a1914;
+  --el-text: #ff9d86;
+  --el-muted: #b0857b;
+  --el-border: #412b25;
+  --el-h1: #ffc57c;
+  --el-h2: #fdca3a;
+  --el-h3: #fdb6b2;
+  --el-h4: #f0c557;
+  --el-h5: #daa091;
+  --el-h6: #b89188;
+  --el-link: #f3b158;
+  --el-accent: #f37e63;
+  --el-tag-bg: #411f17;
+  --el-tag-fg: #ffab96;
+  --el-callout-bg: #2c1812;
+  --el-code-bg: #291813;
+  --el-selection: #5e2a1e;
+  --el-toolbar: #301b16;
+  --el-toolbar-text: #fdca3a;
+  --el-today: #ffc57c;
+  --el-text-weight: 600;
+  --el-head-weight: 700;
+  --el-on-accent: #21130f;
+  --el-glow: 0.26;
+  --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
+  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.3em #ff9d8629;
+  --el-ombre-page-from: #21130f;
+  --el-ombre-page-to: #271213;
+  --el-ombre-h1-a: #ffc57c;
+  --el-ombre-h1-b: #fdca3a;
+  --el-ombre-h2-a: #fdca3a;
+  --el-ombre-h2-b: #fdb6b2;
+}
+
+/* Oxblood (dark) */
+body.theme-dark.el-dark-oxblood {
+  --el-bg: #2d0f0d;
+  --el-bg2: #371512;
+  --el-text: #fe9f9e;
+  --el-muted: #b08685;
+  --el-border: #4f2724;
+  --el-h1: #fec79d;
+  --el-h2: #fecd44;
+  --el-h3: #feb7c2;
+  --el-h4: #f2c859;
+  --el-h5: #dba1a0;
+  --el-h6: #b99392;
+  --el-link: #f5b35b;
+  --el-accent: #f47a7c;
+  --el-tag-bg: #4d181b;
+  --el-tag-fg: #fdacab;
+  --el-callout-bg: #381311;
+  --el-code-bg: #351411;
+  --el-selection: #622b2c;
+  --el-toolbar: #3d1714;
+  --el-toolbar-text: #fecd44;
+  --el-today: #fec79d;
+  --el-text-weight: 600;
+  --el-head-weight: 700;
+  --el-on-accent: #2d0f0d;
+  --el-glow: 0.26;
+  --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
+  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.3em #fe9f9e29;
+  --el-ombre-page-from: #2d0f0d;
+  --el-ombre-page-to: #320d17;
+  --el-ombre-h1-a: #fec79d;
+  --el-ombre-h1-b: #fecd44;
+  --el-ombre-h2-a: #fecd44;
+  --el-ombre-h2-b: #feb7c2;
+}
+
+/* Ember (dark) */
+body.theme-dark.el-dark-ember {
+  --el-bg: #1f1611;
+  --el-bg2: #271c15;
+  --el-text: #fe9f9e;
+  --el-muted: #b5a490;
+  --el-border: #3d2d22;
+  --el-h1: #f2c35b;
+  --el-h2: #f08a4b;
+  --el-h3: #e88aa0;
+  --el-h4: #f5b581;
+  --el-h5: #d8cbb6;
+  --el-h6: #b5a490;
+  --el-link: #f5b15f;
+  --el-accent: #d08a2a;
+  --el-tag-bg: #3a2618;
+  --el-tag-fg: #f2b36b;
+  --el-callout-bg: #2a1d16;
+  --el-code-bg: #261b15;
+  --el-selection: #5a3a1c;
+  --el-toolbar: #2c1f16;
+  --el-toolbar-text: #f2c35b;
+  --el-today: #f08a4b;
+  --el-text-weight: 600;
+  --el-head-weight: 700;
+  --el-on-accent: #1f1611;
+  --el-glow: 0.5;
+  --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
+  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.3em #fe9f9e29;
+  --el-ombre-page-from: #1f1611;
+  --el-ombre-page-to: #2a1410;
+  --el-ombre-h1-a: #f2c35b;
+  --el-ombre-h1-b: #f08a4b;
+  --el-ombre-h2-a: #f08a4b;
+  --el-ombre-h2-b: #e88aa0;
+}
+
+/* Arcane (dark) */
+body.theme-dark.el-dark-arcane {
+  --el-bg: #161512;
+  --el-bg2: #1d1c19;
+  --el-text: #e6e1d6;
+  --el-muted: #a8a296;
+  --el-border: #34322c;
+  --el-h1: #5fd3c4;
+  --el-h2: #cf6fd6;
+  --el-h3: #6aa8ff;
+  --el-h4: #e0b45e;
+  --el-h5: #c9c3b6;
+  --el-h6: #a8a296;
+  --el-link: #6aa8ff;
+  --el-accent: #4f8ae6;
+  --el-tag-bg: #2a2235;
+  --el-tag-fg: #d99be0;
+  --el-callout-bg: #1e2321;
+  --el-code-bg: #201f1b;
+  --el-selection: #2b3a52;
+  --el-toolbar: #1d1c19;
+  --el-toolbar-text: #7fd8cc;
+  --el-today: #e0b45e;
+  --el-on-accent: #161512;
+  --el-glow: 0.5;
+  --el-ombre-page-from: #161512;
+  --el-ombre-page-to: #181b22;
+  --el-ombre-h1-a: #5fd3c4;
+  --el-ombre-h1-b: #cf6fd6;
+  --el-ombre-h2-a: #cf6fd6;
+  --el-ombre-h2-b: #6aa8ff;
+}
+
+/* Deep Sea (dark) */
+body.theme-dark.el-dark-deepsea {
+  --el-bg: #0c1424;
+  --el-bg2: #111b30;
+  --el-text: #dde6f2;
+  --el-muted: #9aa8bf;
+  --el-border: #24304a;
+  --el-h1: #7cc4ff;
+  --el-h2: #5fd3c4;
+  --el-h3: #b9a8ff;
+  --el-h4: #e0b45e;
+  --el-h5: #c3cde0;
+  --el-h6: #9aa8bf;
+  --el-link: #7cc4ff;
+  --el-accent: #4a7fd8;
+  --el-tag-bg: #1d2a48;
+  --el-tag-fg: #9cc8ff;
+  --el-callout-bg: #16213a;
+  --el-code-bg: #111b30;
+  --el-selection: #233a63;
+  --el-toolbar: #111c33;
+  --el-toolbar-text: #9cc8ff;
+  --el-today: #e0b45e;
+  --el-on-accent: #0c1424;
+  --el-glow: 0.45;
+  --el-ombre-page-from: #0c1424;
+  --el-ombre-page-to: #1a1735;
+  --el-ombre-h1-a: #7cc4ff;
+  --el-ombre-h1-b: #8f7dff;
+  --el-ombre-h2-a: #5fd3c4;
+  --el-ombre-h2-b: #6aa8ff;
+}
+
+.el-sw-honeyrust { --sw-bg: #faf6ec; --sw-text: #823303; --sw-muted: #7e594a; --sw-border: #d8d2c1; --sw-h1: #7a0d29; --sw-h2: #5f3601; --sw-link: #991a36; }
+.el-sw-deepbutter { --sw-bg: #fbe9b0; --sw-text: #783c29; --sw-muted: #7c6056; --sw-border: #d9c585; --sw-h1: #a2001e; --sw-h2: #744b05; --sw-link: #9e203a; }
+.el-sw-creamporcelain { --sw-bg: #fef7e1; --sw-text: #833404; --sw-muted: #7e5a4a; --sw-border: #dcd3b6; --sw-h1: #8d081d; --sw-h2: #674100; --sw-link: #991b37; }
 .el-sw-honey { --sw-bg: #faf6ec; --sw-text: #3b3226; --sw-muted: #6b5f4c; --sw-border: #e3d8bf; --sw-h1: #7a3a10; --sw-h2: #7d5608; --sw-link: #9a4a18; }
 .el-sw-slate { --sw-bg: #eef1f4; --sw-text: #22282f; --sw-muted: #545e6a; --sw-border: #cfd6de; --sw-h1: #1d4a7a; --sw-h2: #6a3f8f; --sw-link: #1d5b96; }
 .el-sw-sage { --sw-bg: #f0f3ea; --sw-text: #283026; --sw-muted: #556050; --sw-border: #d3dac6; --sw-h1: #2f5a2a; --sw-h2: #8a3f16; --sw-link: #2f6a4a; }
 .el-sw-daylight { --sw-bg: #ffffff; --sw-text: #1f2328; --sw-muted: #59606b; --sw-border: #dfe2e7; --sw-h1: #08695f; --sw-h2: #a3289e; --sw-link: #2559c7; }
-.el-sw-honeyrust { --sw-bg: #faf6ec; --sw-text: #823303; --sw-muted: #7e594a; --sw-border: #d8d2c1; --sw-h1: #7a0d29; --sw-h2: #5f3601; --sw-link: #991a36; }
-.el-sw-deepbutter { --sw-bg: #fbe9b0; --sw-text: #783c29; --sw-muted: #7c6056; --sw-border: #d9c585; --sw-h1: #a2001e; --sw-h2: #744b05; --sw-link: #9e203a; }
-.el-sw-arcane { --sw-bg: #161512; --sw-text: #e6e1d6; --sw-muted: #a8a296; --sw-border: #34322c; --sw-h1: #5fd3c4; --sw-h2: #cf6fd6; --sw-link: #6aa8ff; }
-.el-sw-deepsea { --sw-bg: #0c1424; --sw-text: #dde6f2; --sw-muted: #9aa8bf; --sw-border: #24304a; --sw-h1: #7cc4ff; --sw-h2: #5fd3c4; --sw-link: #7cc4ff; }
-.el-sw-ember { --sw-bg: #1f1611; --sw-text: #f0e4d2; --sw-muted: #b5a490; --sw-border: #3d2d22; --sw-h1: #f2c35b; --sw-h2: #f08a4b; --sw-link: #f5b15f; }
 .el-sw-espresso { --sw-bg: #1e130a; --sw-text: #fe9b9b; --sw-muted: #af8483; --sw-border: #3d2c1e; --sw-h1: #ffcd9d; --sw-h2: #fed260; --sw-link: #f2b057; }
 .el-sw-burgundy { --sw-bg: #231115; --sw-text: #fe9f6e; --sw-muted: #af8672; --sw-border: #43292e; --sw-h1: #febd4e; --sw-h2: #f8c212; --sw-link: #f3b158; }
+.el-sw-hearth { --sw-bg: #21130f; --sw-text: #ff9d86; --sw-muted: #b0857b; --sw-border: #412b25; --sw-h1: #ffc57c; --sw-h2: #fdca3a; --sw-link: #f3b158; }
+.el-sw-oxblood { --sw-bg: #2d0f0d; --sw-text: #fe9f9e; --sw-muted: #b08685; --sw-border: #4f2724; --sw-h1: #fec79d; --sw-h2: #fecd44; --sw-link: #f5b35b; }
+.el-sw-ember { --sw-bg: #1f1611; --sw-text: #fe9f9e; --sw-muted: #b5a490; --sw-border: #3d2d22; --sw-h1: #f2c35b; --sw-h2: #f08a4b; --sw-link: #f5b15f; }
+.el-sw-arcane { --sw-bg: #161512; --sw-text: #e6e1d6; --sw-muted: #a8a296; --sw-border: #34322c; --sw-h1: #5fd3c4; --sw-h2: #cf6fd6; --sw-link: #6aa8ff; }
+.el-sw-deepsea { --sw-bg: #0c1424; --sw-text: #dde6f2; --sw-muted: #9aa8bf; --sw-border: #24304a; --sw-h1: #7cc4ff; --sw-h2: #5fd3c4; --sw-link: #7cc4ff; }
+body.el-light-honeyrust .el-sw-honeyrust,
+body:not(.el-light-deepbutter):not(.el-light-creamporcelain):not(.el-light-honey):not(.el-light-slate):not(.el-light-sage):not(.el-light-daylight) .el-sw-honeyrust,
+body.el-light-deepbutter .el-sw-deepbutter,
+body.el-light-creamporcelain .el-sw-creamporcelain,
 body.el-light-honey .el-sw-honey,
-body:not(.el-light-slate):not(.el-light-sage):not(.el-light-daylight):not(.el-light-honeyrust):not(.el-light-deepbutter) .el-sw-honey,
 body.el-light-slate .el-sw-slate,
 body.el-light-sage .el-sw-sage,
 body.el-light-daylight .el-sw-daylight,
-body.el-light-honeyrust .el-sw-honeyrust,
-body.el-light-deepbutter .el-sw-deepbutter,
-body.el-dark-arcane .el-sw-arcane,
-body:not(.el-dark-deepsea):not(.el-dark-ember):not(.el-dark-espresso):not(.el-dark-burgundy) .el-sw-arcane,
-body.el-dark-deepsea .el-sw-deepsea,
-body.el-dark-ember .el-sw-ember,
 body.el-dark-espresso .el-sw-espresso,
-body.el-dark-burgundy .el-sw-burgundy {
+body:not(.el-dark-burgundy):not(.el-dark-hearth):not(.el-dark-oxblood):not(.el-dark-ember):not(.el-dark-arcane):not(.el-dark-deepsea) .el-sw-espresso,
+body.el-dark-burgundy .el-sw-burgundy,
+body.el-dark-hearth .el-sw-hearth,
+body.el-dark-oxblood .el-sw-oxblood,
+body.el-dark-ember .el-sw-ember,
+body.el-dark-arcane .el-sw-arcane,
+body.el-dark-deepsea .el-sw-deepsea {
   box-shadow: inset 0 0 0 2px var(--interactive-accent);
 }
+body.el-light-honeyrust .el-sw-honeyrust .el-sw-name,
+body:not(.el-light-deepbutter):not(.el-light-creamporcelain):not(.el-light-honey):not(.el-light-slate):not(.el-light-sage):not(.el-light-daylight) .el-sw-honeyrust .el-sw-name,
+body.el-light-deepbutter .el-sw-deepbutter .el-sw-name,
+body.el-light-creamporcelain .el-sw-creamporcelain .el-sw-name,
 body.el-light-honey .el-sw-honey .el-sw-name,
-body:not(.el-light-slate):not(.el-light-sage):not(.el-light-daylight):not(.el-light-honeyrust):not(.el-light-deepbutter) .el-sw-honey .el-sw-name,
 body.el-light-slate .el-sw-slate .el-sw-name,
 body.el-light-sage .el-sw-sage .el-sw-name,
 body.el-light-daylight .el-sw-daylight .el-sw-name,
-body.el-light-honeyrust .el-sw-honeyrust .el-sw-name,
-body.el-light-deepbutter .el-sw-deepbutter .el-sw-name,
-body.el-dark-arcane .el-sw-arcane .el-sw-name,
-body:not(.el-dark-deepsea):not(.el-dark-ember):not(.el-dark-espresso):not(.el-dark-burgundy) .el-sw-arcane .el-sw-name,
-body.el-dark-deepsea .el-sw-deepsea .el-sw-name,
-body.el-dark-ember .el-sw-ember .el-sw-name,
 body.el-dark-espresso .el-sw-espresso .el-sw-name,
-body.el-dark-burgundy .el-sw-burgundy .el-sw-name {
+body:not(.el-dark-burgundy):not(.el-dark-hearth):not(.el-dark-oxblood):not(.el-dark-ember):not(.el-dark-arcane):not(.el-dark-deepsea) .el-sw-espresso .el-sw-name,
+body.el-dark-burgundy .el-sw-burgundy .el-sw-name,
+body.el-dark-hearth .el-sw-hearth .el-sw-name,
+body.el-dark-oxblood .el-sw-oxblood .el-sw-name,
+body.el-dark-ember .el-sw-ember .el-sw-name,
+body.el-dark-arcane .el-sw-arcane .el-sw-name,
+body.el-dark-deepsea .el-sw-deepsea .el-sw-name {
   font-weight: 700;
   color: var(--sw-text);
 }
+body.el-light-honeyrust .el-sw-honeyrust .el-sw-name::before,
+body:not(.el-light-deepbutter):not(.el-light-creamporcelain):not(.el-light-honey):not(.el-light-slate):not(.el-light-sage):not(.el-light-daylight) .el-sw-honeyrust .el-sw-name::before,
+body.el-light-deepbutter .el-sw-deepbutter .el-sw-name::before,
+body.el-light-creamporcelain .el-sw-creamporcelain .el-sw-name::before,
 body.el-light-honey .el-sw-honey .el-sw-name::before,
-body:not(.el-light-slate):not(.el-light-sage):not(.el-light-daylight):not(.el-light-honeyrust):not(.el-light-deepbutter) .el-sw-honey .el-sw-name::before,
 body.el-light-slate .el-sw-slate .el-sw-name::before,
 body.el-light-sage .el-sw-sage .el-sw-name::before,
 body.el-light-daylight .el-sw-daylight .el-sw-name::before,
-body.el-light-honeyrust .el-sw-honeyrust .el-sw-name::before,
-body.el-light-deepbutter .el-sw-deepbutter .el-sw-name::before,
-body.el-dark-arcane .el-sw-arcane .el-sw-name::before,
-body:not(.el-dark-deepsea):not(.el-dark-ember):not(.el-dark-espresso):not(.el-dark-burgundy) .el-sw-arcane .el-sw-name::before,
-body.el-dark-deepsea .el-sw-deepsea .el-sw-name::before,
-body.el-dark-ember .el-sw-ember .el-sw-name::before,
 body.el-dark-espresso .el-sw-espresso .el-sw-name::before,
-body.el-dark-burgundy .el-sw-burgundy .el-sw-name::before {
+body:not(.el-dark-burgundy):not(.el-dark-hearth):not(.el-dark-oxblood):not(.el-dark-ember):not(.el-dark-arcane):not(.el-dark-deepsea) .el-sw-espresso .el-sw-name::before,
+body.el-dark-burgundy .el-sw-burgundy .el-sw-name::before,
+body.el-dark-hearth .el-sw-hearth .el-sw-name::before,
+body.el-dark-oxblood .el-sw-oxblood .el-sw-name::before,
+body.el-dark-ember .el-sw-ember .el-sw-name::before,
+body.el-dark-arcane .el-sw-arcane .el-sw-name::before,
+body.el-dark-deepsea .el-sw-deepsea .el-sw-name::before {
   content: "✓ ";
 }
 
@@ -952,30 +1078,36 @@ body.el-accent-obsidian.theme-dark {
 }
 
 /* ==========================================================================
-   20 · Typography — font pairings (design §6). Pairing A is the default and
-   needs no class, so the theme reads correctly without Style Settings.
+   20 · Typography — font pairings (design §6). Pairing D is the default
+   (Sean rated every colour in it, 2026-12-05) and needs no class, so the theme reads correctly without Style Settings.
    Obsidian's own Appearance font fields still win if Sean fills them in.
    ========================================================================== */
-body {
+body,
+body.el-fonts-d {
+  --el-font-heading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --el-font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  /* Code stays monospaced when the body font is not. */
+  --el-font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+}
+body.el-fonts-a {
   --el-font-heading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --el-font-body: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --el-font-mono: var(--el-font-body);
 }
 body.el-fonts-b {
   --el-font-heading: "Poppins", system-ui, sans-serif;
   --el-font-body: "JetBrains Mono", ui-monospace, monospace;
+  --el-font-mono: var(--el-font-body);
 }
 body.el-fonts-c {
   --el-font-heading: "Inter", system-ui, sans-serif;
   --el-font-body: "IBM Plex Mono", "EL Mono C", ui-monospace, monospace;
-}
-body.el-fonts-d {
-  --el-font-heading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  --el-font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --el-font-mono: var(--el-font-body);
 }
 body {
   --font-text-theme: var(--el-font-body);
   --font-interface-theme: var(--el-font-heading);
-  --font-monospace-theme: var(--el-font-body);
+  --font-monospace-theme: var(--el-font-mono);
   --line-height-normal: 1.6;
 }
 

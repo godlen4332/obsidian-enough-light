@@ -161,12 +161,12 @@ export const SETTINGS = {
       description: "They come with the theme, so every device matches. Fonts set in Settings → Appearance take over.",
       type: 'class-select',
       allowEmpty: false,
-      default: 'el-fonts-a',
+      default: 'el-fonts-d',
       options: [
+        { label: 'D — Atkinson Hyperlegible Next (default)', value: 'el-fonts-d' },
         { label: 'A — Atkinson Hyperlegible Next + Mono', value: 'el-fonts-a' },
         { label: 'B — Poppins + JetBrains Mono', value: 'el-fonts-b' },
         { label: 'C — Inter + EL Mono (from IBM Plex Mono)', value: 'el-fonts-c' },
-        { label: 'D — Atkinson Hyperlegible Next', value: 'el-fonts-d' },
       ],
     },
 

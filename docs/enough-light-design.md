@@ -70,7 +70,7 @@ Settings, grouped:
 - **Headings, H1–H6, each** — font (default: pairing), size, colour (default: palette), weight. A custom colour
   overrides the palette; the theme cannot contrast-check custom values and says so in the setting's description.
 
-Defaults must look right with zero configuration: Honey / Arcane, glow on, ombre off, pairing A.
+Defaults must look right with zero configuration: Honey Rust / Espresso, glow on, ombre off, pairing D (changed 2026-12-05 from Honey / Arcane / A, after Sean's eye tests).
 
 ## 5. Legibility bar (Sean's: "legibility is very important")
 

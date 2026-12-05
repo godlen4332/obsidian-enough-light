@@ -1,27 +1,33 @@
 /* ==========================================================================
-   20 · Typography — font pairings (design §6). Pairing A is the default and
-   needs no class, so the theme reads correctly without Style Settings.
+   20 · Typography — font pairings (design §6). Pairing D is the default
+   (Sean rated every colour in it, 2026-12-05) and needs no class, so the theme reads correctly without Style Settings.
    Obsidian's own Appearance font fields still win if Sean fills them in.
    ========================================================================== */
-body {
+body,
+body.el-fonts-d {
+  --el-font-heading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --el-font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  /* Code stays monospaced when the body font is not. */
+  --el-font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+}
+body.el-fonts-a {
   --el-font-heading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --el-font-body: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --el-font-mono: var(--el-font-body);
 }
 body.el-fonts-b {
   --el-font-heading: "Poppins", system-ui, sans-serif;
   --el-font-body: "JetBrains Mono", ui-monospace, monospace;
+  --el-font-mono: var(--el-font-body);
 }
 body.el-fonts-c {
   --el-font-heading: "Inter", system-ui, sans-serif;
   --el-font-body: "IBM Plex Mono", "EL Mono C", ui-monospace, monospace;
-}
-body.el-fonts-d {
-  --el-font-heading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  --el-font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --el-font-mono: var(--el-font-body);
 }
 body {
   --font-text-theme: var(--el-font-body);
   --font-interface-theme: var(--el-font-heading);
-  --font-monospace-theme: var(--el-font-body);
+  --font-monospace-theme: var(--el-font-mono);
   --line-height-normal: 1.6;
 }

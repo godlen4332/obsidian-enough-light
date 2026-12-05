@@ -13,11 +13,12 @@ test('contrast() matches known WCAG values', () => {
 
 // Sean, 2026-11-08: four light palettes (Honey, Slate, Sage, Daylight), three dark.
 // 2026-12-05: plus his eye-test palettes, Honey Rust and Deep Butter (light), Espresso and Burgundy (dark).
-test('eleven palettes, six light and five dark, unique ids', () => {
-  assert.equal(PALETTES.length, 11);
-  assert.equal(PALETTES.filter(p => p.mode === 'light').length, 6, 'light');
-  assert.equal(PALETTES.filter(p => p.mode === 'dark').length, 5, 'dark');
-  assert.equal(new Set(PALETTES.map(p => p.id)).size, 11);
+// 0.0.17: plus Cream Porcelain (light), Hearth and Oxblood (dark); his palettes listed first.
+test('fourteen palettes, seven light and seven dark, unique ids', () => {
+  assert.equal(PALETTES.length, 14);
+  assert.equal(PALETTES.filter(p => p.mode === 'light').length, 7, 'light');
+  assert.equal(PALETTES.filter(p => p.mode === 'dark').length, 7, 'dark');
+  assert.equal(new Set(PALETTES.map(p => p.id)).size, 14);
 });
 
 test('optional text settings stay in range (weights must be bundled faces)', () => {
@@ -29,8 +30,9 @@ test('optional text settings stay in range (weights must be bundled faces)', () 
   }
 });
 
-test('exactly one default per mode: Honey (light), Arcane (dark)', () => {
-  assert.deepEqual(PALETTES.filter(p => p.isDefault).map(p => p.id).sort(), ['arcane', 'honey']);
+// Sean, 2026-12-05: defaults are his eye-test winners.
+test('exactly one default per mode: Honey Rust (light), Espresso (dark)', () => {
+  assert.deepEqual(PALETTES.filter(p => p.isDefault).map(p => p.id).sort(), ['espresso', 'honeyrust']);
 });
 
 test('every palette defines every required key as a hex colour', () => {

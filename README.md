@@ -3,7 +3,7 @@
 Enough light to read by, and nothing more: warm or cool paper by day, a quiet
 glow by night.
 
-![Enough Light: Honey, Daylight, Arcane, Deep Sea](cover.png)
+![Enough Light: Honey Rust, Deep Butter, Espresso, Burgundy](cover.png)
 
 **The name.** A reading lamp lights the page, not the room. The theme does the
 same: the words come first, and colour is there to help you find your way
@@ -24,13 +24,20 @@ through them.
 
 Light and dark are chosen separately.
 
-- **Honey** (light, default): warm yellow paper
+- **Honey Rust** (light, default): honey paper, rust text with a soft glow
+- **Deep Butter**: deep yellow paper, red-brown text
+- **Cream Porcelain**: cream paper, rust text
+- **Honey**: warm yellow paper, dark brown text
 - **Slate**: cool blue-grey
 - **Sage**: soft green
 - **Daylight**: bright white
-- **Arcane** (dark, default): teal and magenta with a soft glow
+- **Espresso** (dark, default): dark coffee, coral text
+- **Burgundy**: dark wine, peach text
+- **Hearth**: dark red-brown, coral text
+- **Oxblood**: deep red, rose text
+- **Ember**: warm brown, rose text
+- **Arcane**: teal and magenta with a soft glow
 - **Deep Sea**: navy
-- **Ember**: warm brown
 
 ## Install
 
@@ -41,14 +48,14 @@ Settings → Appearance → Themes → **Manage** → search *Enough Light* →
 
 Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)
 plugin, then open Settings → Style Settings → Enough Light. Without it you get
-Honey and Arcane.
+Honey Rust and Espresso.
 
 - **Palettes**: light and dark, each with a sample of every choice.
 - **Accent and text colours**: the palette's accent or Obsidian's own, and
   colours for bold, italic and highlights.
 - **Layout**: the width of the text column.
 - **Effects**: heading glow, and the dark-mode ombre.
-- **Fonts**: four pairings.
+- **Fonts**: four pairings (Atkinson Hyperlegible Next by default).
 - **Headings**: colour, size, font and weight for each level, with a live
   sample.
 

@@ -18,10 +18,10 @@ test('palette pickers list every palette, per mode', () => {
   for (const p of PALETTES) assert.match(settings, new RegExp(`value: el-${p.mode}-${p.id}\\b`), p.id);
 });
 
-test('defaults need no class: plain .theme-light is Honey, plain .theme-dark is Arcane (Review Focus 4)', () => {
+test('defaults need no class: plain .theme-light is Honey Rust, plain .theme-dark is Espresso (Review Focus 4)', () => {
   const block = (sel) => css.match(new RegExp(`${sel.replace(/\./g, '\\.')}[,\\s][^{]*\\{([^}]*)\\}`))?.[1] ?? '';
   assert.match(block('body.theme-light'), /--el-bg: #faf6ec;/);
-  assert.match(block('body.theme-dark'), /--el-bg: #161512;/);
+  assert.match(block('body.theme-dark'), /--el-bg: #1e130a;/);
 });
 
 test('palette selectors are scoped to their mode (Review Focus 2)', () => {
@@ -149,9 +149,9 @@ test("every chip carries its own palette's colours, and the live palette gets an
     assert.ok(css.includes(`body.el-${p.mode}-${p.id} .el-sw-${p.id}`), `live outline for ${p.id}`);
   }
   // The live chip is marked with a tick, not only by its frame.
-  assert.match(css, /\.el-sw-honey \.el-sw-name::before[^{]*\{[^}]*content: "✓ "/);
+  assert.match(css, /\.el-sw-honeyrust \.el-sw-name::before[^{]*\{[^}]*content: "✓ "/);
   // No class set yet: the default palette's chip is the live one.
-  assert.match(css, /body:not\(\.el-light-slate\)[^{]*\.el-sw-honey/);
+  assert.match(css, /body:not\(\.el-light-slate\)[^{]*\.el-sw-honeyrust/);
 });
 
 test('heading preview sits first under Headings and reads the same variables as notes', () => {
