@@ -165,6 +165,19 @@ Public listing: not in community-css-themes.json as of 2026-11-27 08:25 UTC; nex
 - Style Settings text shortened to one plain sentence or none; font option C relabelled
   "Inter + EL Mono (from IBM Plex Mono)". Ids, values and defaults unchanged, so saved settings carry over.
 
+## Not the theme: backlinks above the note body (2026-12-05)
+- Obsidian 1.16 lays the editor out as a grid ([title][properties][text][backlinks], app.css .cm-sizer.has-backlinks);
+  Note Toolbar 1.36.16 (latest) inserts its container as an extra grid child, which takes the [text] row and pushes
+  the note body below the in-document backlinks. Upstream: chrisgurney/obsidian-note-toolbar#695 (open).
+- Workaround: vault snippet `note-toolbar-backlinks-fix.css` (adds a [toolbar] row, pins .cm-contentContainer to
+  [text]), enabled 2026-12-05. Measured on "sean verbatims": body y 1340 -> 415, backlinks 415 -> 47722.
+  Delete it when Note Toolbar ships the fix. Kept out of the theme and out of Cutaway on purpose.
+
+## Open (2026-12-05, at compact)
+- Check after compact, read-only via `obsidian eval` where possible: (1) iPhone no sideways scroll in Style
+  Settings / theme page, top line says 0.0.16; (2) Style Settings load error gone on iPhone; (3) Mac palette
+  picker + samples read as one card. iPhone items need Sean's eyes.
+
 ## Open (2026-11-29)
 - The iOS/Mac "error while loading" was Style Settings 1.0.9 failing on a Style Settings tab left open in the
   workspace (an unloaded tab has no setSettings). Fix: close that tab. Mac confirmed (workspace.json 06:09 has
