@@ -13,12 +13,16 @@ body.el-glow {
 }
 /* --- Body text: weight, glow and raised edge (Sean's eye tests, 2026-12-05).
    Only palettes that set them change anything: --el-text-weight, and the
-   shadows the build makes from textGlow/textRaise (--el-text-shadow-p, --el-raise-p).
+   shadows the build makes from textGlow/textRaise (--el-text-glow-p, --el-raise-p).
+   Each can be switched off in Style Settings (el-text-glow-off, el-raise-off).
    Obsidian makes bold = --font-weight + --bold-modifier, so bold stays bolder. --- */
 body {
-  --el-text-shadow: var(--el-text-shadow-p, none);
   --el-raise: var(--el-raise-p, 0 0 0 transparent);
+  --el-text-glow: var(--el-text-glow-p, 0 0 0 transparent);
+  --el-text-shadow: var(--el-raise), var(--el-text-glow);
 }
+body.el-text-glow-off { --el-text-glow: 0 0 0 transparent; }
+body.el-raise-off { --el-raise: 0 0 0 transparent; }
 .markdown-preview-view,
 .markdown-source-view.mod-cm6 .cm-scroller {
   --font-weight: var(--el-text-weight, var(--font-normal));

@@ -1,4 +1,4 @@
-/* Enough Light 0.0.18 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
+/* Enough Light 0.0.19 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
 
 /* Bundled fonts, embedded below under the SIL Open Font License 1.1 (https://openfontlicense.org).
    Full licence texts: https://github.com/godlen4332/obsidian-enough-light/tree/master/fonts/licenses
@@ -17,7 +17,7 @@ settings:
   - id: el-about
     type: info-text
     markdown: true
-    description: 'Enough Light 0.0.18 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
+    description: 'Enough Light 0.0.19 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
   - id: el-palettes
     title: Palettes
     type: heading
@@ -81,6 +81,43 @@ settings:
     description: 'Off: the palette''s accent. On: the one in Settings → Appearance.'
     type: class-toggle
     default: false
+  - id: el-dark-text-colour
+    title: Dark mode text colour
+    description: 'Empty: the palette''s own text colour.'
+    type: class-select
+    allowEmpty: true
+    default: ''
+    options:
+      - label: Rose coral
+        value: el-dtext-rosecoral
+      - label: Coral
+        value: el-dtext-coral
+      - label: Peach
+        value: el-dtext-peach
+      - label: Amber
+        value: el-dtext-amber
+      - label: Gold
+        value: el-dtext-gold
+  - id: el-light-text-colour
+    title: Light mode text colour
+    description: 'Empty: the palette''s own text colour.'
+    type: class-select
+    allowEmpty: true
+    default: ''
+    options:
+      - label: Rust
+        value: el-ltext-rust
+      - label: Red-brown
+        value: el-ltext-redbrown
+      - label: Wine
+        value: el-ltext-wine
+      - label: Amber gold
+        value: el-ltext-amber
+  - id: el-text-strong
+    title: Stronger text
+    description: 'More contrast: 11:1 on dark pages, 9:1 on light ones.'
+    type: class-toggle
+    default: false
   - id: el-bold-custom
     title: Bold text colour
     description: Follows the palette until you pick one. Reset to go back.
@@ -128,6 +165,16 @@ settings:
     title: Heading glow
     type: class-toggle
     default: true
+  - id: el-text-glow-off
+    title: Turn off text glow
+    description: For palettes whose body text glows.
+    type: class-toggle
+    default: false
+  - id: el-raise-off
+    title: Turn off raised letters
+    description: For dark palettes whose letters sit slightly raised.
+    type: class-toggle
+    default: false
   - id: el-ombre-page
     title: Ombre page fade (dark mode)
     type: class-toggle
@@ -482,7 +529,7 @@ body.theme-light.el-light-honeyrust {
   --el-head-weight: 600;
   --el-on-accent: #faf6ec;
   --el-glow: 0;
-  --el-text-shadow-p: 0 0 0.32em #82330332;
+  --el-text-glow-p: 0 0 0.32em #82330332;
 }
 
 /* Deep Butter (light) */
@@ -512,7 +559,7 @@ body.theme-light.el-light-deepbutter {
   --el-head-weight: 700;
   --el-on-accent: #fbe9b0;
   --el-glow: 0.29;
-  --el-text-shadow-p: 0 0 0.32em #783c2932;
+  --el-text-glow-p: 0 0 0.32em #783c2932;
 }
 
 /* Cream Porcelain (light) */
@@ -542,7 +589,7 @@ body.theme-light.el-light-creamporcelain {
   --el-head-weight: 700;
   --el-on-accent: #fef7e1;
   --el-glow: 0.2;
-  --el-text-shadow-p: 0 0 0.32em #83340432;
+  --el-text-glow-p: 0 0 0.32em #83340432;
 }
 
 /* Honey (light) */
@@ -682,7 +729,7 @@ body.theme-dark.el-dark-espresso {
   --el-on-accent: #1e130a;
   --el-glow: 0.26;
   --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
-  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.32em #fe9b9b32;
+  --el-text-glow-p: 0 0 0.32em #fe9b9b32;
   --el-ombre-page-from: #1e130a;
   --el-ombre-page-to: #25120b;
   --el-ombre-h1-a: #febb8d;
@@ -719,7 +766,7 @@ body.theme-dark.el-dark-burgundy {
   --el-on-accent: #28101c;
   --el-glow: 0.1;
   --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
-  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.26em #fe9f6e19;
+  --el-text-glow-p: 0 0 0.26em #fe9f6e19;
   --el-ombre-page-from: #28101c;
   --el-ombre-page-to: #2a1127;
   --el-ombre-h1-a: #f9c345;
@@ -756,7 +803,7 @@ body.theme-dark.el-dark-hearth {
   --el-on-accent: #26140d;
   --el-glow: 0.26;
   --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
-  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.3em #ff9d8629;
+  --el-text-glow-p: 0 0 0.3em #ff9d8629;
   --el-ombre-page-from: #26140d;
   --el-ombre-page-to: #2d1312;
   --el-ombre-h1-a: #fdbfa3;
@@ -793,7 +840,7 @@ body.theme-dark.el-dark-oxblood {
   --el-on-accent: #320f0d;
   --el-glow: 0.26;
   --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
-  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.38em #f5b6824b;
+  --el-text-glow-p: 0 0 0.38em #f5b6824b;
   --el-ombre-page-from: #320f0d;
   --el-ombre-page-to: #370d18;
   --el-ombre-h1-a: #fdbec4;
@@ -830,7 +877,7 @@ body.theme-dark.el-dark-ember {
   --el-on-accent: #1f1611;
   --el-glow: 0.3;
   --el-raise-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17);
-  --el-text-shadow-p: 0 -0.75px 0 rgba(255, 244, 224, 0.07), 0 1.13px 0.75px rgba(0, 0, 0, 0.17), 0 0 0.3em #ebae5129;
+  --el-text-glow-p: 0 0 0.3em #ebae5129;
   --el-ombre-page-from: #1f1611;
   --el-ombre-page-to: #261612;
   --el-ombre-h1-a: #fdbcb0;
@@ -903,6 +950,529 @@ body.theme-dark.el-dark-deepsea {
   --el-ombre-h1-b: #8f7dff;
   --el-ombre-h2-a: #5fd3c4;
   --el-ombre-h2-b: #6aa8ff;
+}
+
+body.theme-light.el-text-strong,
+body.theme-light.el-light-honeyrust.el-text-strong {
+  --el-text: #6e2800;
+  --el-text-glow-p: 0 0 0.32em #6e280032;
+}
+body.theme-light.el-ltext-rust,
+body.theme-light.el-light-honeyrust.el-ltext-rust {
+  --el-text: #7a3701;
+  --el-text-glow-p: 0 0 0.32em #7a370132;
+}
+body.theme-light.el-ltext-rust.el-text-strong,
+body.theme-light.el-light-honeyrust.el-ltext-rust.el-text-strong {
+  --el-text: #682d01;
+  --el-text-glow-p: 0 0 0.32em #682d0132;
+}
+body.theme-light.el-ltext-redbrown,
+body.theme-light.el-light-honeyrust.el-ltext-redbrown {
+  --el-text: #862b14;
+  --el-text-glow-p: 0 0 0.32em #862b1432;
+}
+body.theme-light.el-ltext-redbrown.el-text-strong,
+body.theme-light.el-light-honeyrust.el-ltext-redbrown.el-text-strong {
+  --el-text: #781d03;
+  --el-text-glow-p: 0 0 0.32em #781d0332;
+}
+body.theme-light.el-ltext-wine,
+body.theme-light.el-light-honeyrust.el-ltext-wine {
+  --el-text: #852745;
+  --el-text-glow-p: 0 0 0.32em #85274532;
+}
+body.theme-light.el-ltext-wine.el-text-strong,
+body.theme-light.el-light-honeyrust.el-ltext-wine.el-text-strong {
+  --el-text: #77183a;
+  --el-text-glow-p: 0 0 0.32em #77183a32;
+}
+body.theme-light.el-ltext-amber,
+body.theme-light.el-light-honeyrust.el-ltext-amber {
+  --el-text: #654306;
+  --el-text-glow-p: 0 0 0.32em #65430632;
+}
+body.theme-light.el-ltext-amber.el-text-strong,
+body.theme-light.el-light-honeyrust.el-ltext-amber.el-text-strong {
+  --el-text: #563803;
+  --el-text-glow-p: 0 0 0.32em #56380332;
+}
+body.theme-light.el-light-deepbutter.el-text-strong {
+  --el-text: #662b19;
+  --el-text-glow-p: 0 0 0.32em #662b1932;
+}
+body.theme-light.el-light-deepbutter.el-ltext-rust {
+  --el-text: #783500;
+  --el-text-glow-p: 0 0 0.32em #78350032;
+}
+body.theme-light.el-light-deepbutter.el-ltext-rust.el-text-strong {
+  --el-text: #662c00;
+  --el-text-glow-p: 0 0 0.32em #662c0032;
+}
+body.theme-light.el-light-deepbutter.el-ltext-redbrown {
+  --el-text: #842911;
+  --el-text-glow-p: 0 0 0.32em #84291132;
+}
+body.theme-light.el-light-deepbutter.el-ltext-redbrown.el-text-strong {
+  --el-text: #761b01;
+  --el-text-glow-p: 0 0 0.32em #761b0132;
+}
+body.theme-light.el-light-deepbutter.el-ltext-wine {
+  --el-text: #832544;
+  --el-text-glow-p: 0 0 0.32em #83254432;
+}
+body.theme-light.el-light-deepbutter.el-ltext-wine.el-text-strong {
+  --el-text: #751638;
+  --el-text-glow-p: 0 0 0.32em #75163832;
+}
+body.theme-light.el-light-deepbutter.el-ltext-amber {
+  --el-text: #634203;
+  --el-text-glow-p: 0 0 0.32em #63420332;
+}
+body.theme-light.el-light-deepbutter.el-ltext-amber.el-text-strong {
+  --el-text: #543700;
+  --el-text-glow-p: 0 0 0.32em #54370032;
+}
+body.theme-light.el-light-creamporcelain.el-text-strong {
+  --el-text: #6f2900;
+  --el-text-glow-p: 0 0 0.32em #6f290032;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-rust {
+  --el-text: #7b3703;
+  --el-text-glow-p: 0 0 0.32em #7b370332;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-rust.el-text-strong {
+  --el-text: #692e02;
+  --el-text-glow-p: 0 0 0.32em #692e0232;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-redbrown {
+  --el-text: #872b14;
+  --el-text-glow-p: 0 0 0.32em #872b1432;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-redbrown.el-text-strong {
+  --el-text: #791d04;
+  --el-text-glow-p: 0 0 0.32em #791d0432;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-wine {
+  --el-text: #862746;
+  --el-text-glow-p: 0 0 0.32em #86274632;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-wine.el-text-strong {
+  --el-text: #77193a;
+  --el-text-glow-p: 0 0 0.32em #77193a32;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-amber {
+  --el-text: #674300;
+  --el-text-glow-p: 0 0 0.32em #67430032;
+}
+body.theme-light.el-light-creamporcelain.el-ltext-amber.el-text-strong {
+  --el-text: #573904;
+  --el-text-glow-p: 0 0 0.32em #57390432;
+}
+body.theme-light.el-light-honey.el-text-strong {
+  --el-text: #453c30;
+}
+body.theme-light.el-light-honey.el-ltext-rust {
+  --el-text: #793500;
+}
+body.theme-light.el-light-honey.el-ltext-rust.el-text-strong {
+  --el-text: #672c00;
+}
+body.theme-light.el-light-honey.el-ltext-redbrown {
+  --el-text: #852912;
+}
+body.theme-light.el-light-honey.el-ltext-redbrown.el-text-strong {
+  --el-text: #771b02;
+}
+body.theme-light.el-light-honey.el-ltext-wine {
+  --el-text: #842544;
+}
+body.theme-light.el-light-honey.el-ltext-wine.el-text-strong {
+  --el-text: #751739;
+}
+body.theme-light.el-light-honey.el-ltext-amber {
+  --el-text: #644204;
+}
+body.theme-light.el-light-honey.el-ltext-amber.el-text-strong {
+  --el-text: #553701;
+}
+body.theme-light.el-light-slate.el-text-strong {
+  --el-text: #363c44;
+}
+body.theme-light.el-light-slate.el-ltext-rust {
+  --el-text: #753503;
+}
+body.theme-light.el-light-slate.el-ltext-rust.el-text-strong {
+  --el-text: #632b02;
+}
+body.theme-light.el-light-slate.el-ltext-redbrown {
+  --el-text: #832710;
+}
+body.theme-light.el-light-slate.el-ltext-redbrown.el-text-strong {
+  --el-text: #741900;
+}
+body.theme-light.el-light-slate.el-ltext-wine {
+  --el-text: #822342;
+}
+body.theme-light.el-light-slate.el-ltext-wine.el-text-strong {
+  --el-text: #731537;
+}
+body.theme-light.el-light-slate.el-ltext-amber {
+  --el-text: #624002;
+}
+body.theme-light.el-light-slate.el-ltext-amber.el-text-strong {
+  --el-text: #533500;
+}
+body.theme-light.el-light-sage.el-text-strong {
+  --el-text: #363e34;
+}
+body.theme-light.el-light-sage.el-ltext-rust {
+  --el-text: #763504;
+}
+body.theme-light.el-light-sage.el-ltext-rust.el-text-strong {
+  --el-text: #652b00;
+}
+body.theme-light.el-light-sage.el-ltext-redbrown {
+  --el-text: #832810;
+}
+body.theme-light.el-light-sage.el-ltext-redbrown.el-text-strong {
+  --el-text: #751900;
+}
+body.theme-light.el-light-sage.el-ltext-wine {
+  --el-text: #822443;
+}
+body.theme-light.el-light-sage.el-ltext-wine.el-text-strong {
+  --el-text: #731537;
+}
+body.theme-light.el-light-sage.el-ltext-amber {
+  --el-text: #624102;
+}
+body.theme-light.el-light-sage.el-ltext-amber.el-text-strong {
+  --el-text: #533600;
+}
+body.theme-light.el-light-daylight.el-text-strong {
+  --el-text: #3e4248;
+}
+body.theme-light.el-light-daylight.el-ltext-rust {
+  --el-text: #803901;
+}
+body.theme-light.el-light-daylight.el-ltext-rust.el-text-strong {
+  --el-text: #6e3001;
+}
+body.theme-light.el-light-daylight.el-ltext-redbrown {
+  --el-text: #8b2f19;
+}
+body.theme-light.el-light-daylight.el-ltext-redbrown.el-text-strong {
+  --el-text: #7d2108;
+}
+body.theme-light.el-light-daylight.el-ltext-wine {
+  --el-text: #892b49;
+}
+body.theme-light.el-light-daylight.el-ltext-wine.el-text-strong {
+  --el-text: #7b1d3d;
+}
+body.theme-light.el-light-daylight.el-ltext-amber {
+  --el-text: #6a4704;
+}
+body.theme-light.el-light-daylight.el-ltext-amber.el-text-strong {
+  --el-text: #5b3c01;
+}
+body.theme-dark.el-text-strong,
+body.theme-dark.el-dark-espresso.el-text-strong {
+  --el-text: #fec1bf;
+  --el-text-glow-p: 0 0 0.32em #fec1bf32;
+}
+body.theme-dark.el-dtext-rosecoral,
+body.theme-dark.el-dark-espresso.el-dtext-rosecoral {
+  --el-text: #feacae;
+  --el-text-glow-p: 0 0 0.32em #feacae32;
+}
+body.theme-dark.el-dtext-rosecoral.el-text-strong,
+body.theme-dark.el-dark-espresso.el-dtext-rosecoral.el-text-strong {
+  --el-text: #ffc0c1;
+  --el-text-glow-p: 0 0 0.32em #ffc0c132;
+}
+body.theme-dark.el-dtext-coral,
+body.theme-dark.el-dark-espresso.el-dtext-coral {
+  --el-text: #feae9d;
+  --el-text-glow-p: 0 0 0.32em #feae9d32;
+}
+body.theme-dark.el-dtext-coral.el-text-strong,
+body.theme-dark.el-dark-espresso.el-dtext-coral.el-text-strong {
+  --el-text: #fdc2b6;
+  --el-text-glow-p: 0 0 0.32em #fdc2b632;
+}
+body.theme-dark.el-dtext-peach,
+body.theme-dark.el-dark-espresso.el-dtext-peach {
+  --el-text: #ffaf81;
+  --el-text-glow-p: 0 0 0.32em #ffaf8132;
+}
+body.theme-dark.el-dtext-peach.el-text-strong,
+body.theme-dark.el-dark-espresso.el-dtext-peach.el-text-strong {
+  --el-text: #fec3a3;
+  --el-text-glow-p: 0 0 0.32em #fec3a332;
+}
+body.theme-dark.el-dtext-amber,
+body.theme-dark.el-dark-espresso.el-dtext-amber {
+  --el-text: #fab36c;
+  --el-text-glow-p: 0 0 0.32em #fab36c32;
+}
+body.theme-dark.el-dtext-amber.el-text-strong,
+body.theme-dark.el-dark-espresso.el-dtext-amber.el-text-strong {
+  --el-text: #fdc58e;
+  --el-text-glow-p: 0 0 0.32em #fdc58e32;
+}
+body.theme-dark.el-dtext-gold,
+body.theme-dark.el-dark-espresso.el-dtext-gold {
+  --el-text: #edb963;
+  --el-text-glow-p: 0 0 0.32em #edb96332;
+}
+body.theme-dark.el-dtext-gold.el-text-strong,
+body.theme-dark.el-dark-espresso.el-dtext-gold.el-text-strong {
+  --el-text: #fcc772;
+  --el-text-glow-p: 0 0 0.32em #fcc77232;
+}
+body.theme-dark.el-dark-burgundy.el-text-strong {
+  --el-text: #ffc7ab;
+  --el-text-glow-p: 0 0 0.26em #ffc7ab19;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-rosecoral {
+  --el-text: #feb0b2;
+  --el-text-glow-p: 0 0 0.26em #feb0b219;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-rosecoral.el-text-strong {
+  --el-text: #fdc5c5;
+  --el-text-glow-p: 0 0 0.26em #fdc5c519;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-coral {
+  --el-text: #ffb1a2;
+  --el-text-glow-p: 0 0 0.26em #ffb1a219;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-coral.el-text-strong {
+  --el-text: #fec6ba;
+  --el-text-glow-p: 0 0 0.26em #fec6ba19;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-peach {
+  --el-text: #ffb38a;
+  --el-text-glow-p: 0 0 0.26em #ffb38a19;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-peach.el-text-strong {
+  --el-text: #ffc7a8;
+  --el-text-glow-p: 0 0 0.26em #ffc7a819;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-amber {
+  --el-text: #fdb66f;
+  --el-text-glow-p: 0 0 0.26em #fdb66f19;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-amber.el-text-strong {
+  --el-text: #fdc997;
+  --el-text-glow-p: 0 0 0.26em #fdc99719;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-gold {
+  --el-text: #f0bc66;
+  --el-text-glow-p: 0 0 0.26em #f0bc6619;
+}
+body.theme-dark.el-dark-burgundy.el-dtext-gold.el-text-strong {
+  --el-text: #fecb78;
+  --el-text-glow-p: 0 0 0.26em #fecb7819;
+}
+body.theme-dark.el-dark-hearth.el-text-strong {
+  --el-text: #fec7b9;
+  --el-text-glow-p: 0 0 0.3em #fec7b929;
+}
+body.theme-dark.el-dark-hearth.el-dtext-rosecoral {
+  --el-text: #ffb1b2;
+  --el-text-glow-p: 0 0 0.3em #ffb1b229;
+}
+body.theme-dark.el-dark-hearth.el-dtext-rosecoral.el-text-strong {
+  --el-text: #fdc6c6;
+  --el-text-glow-p: 0 0 0.3em #fdc6c629;
+}
+body.theme-dark.el-dark-hearth.el-dtext-coral {
+  --el-text: #ffb2a2;
+  --el-text-glow-p: 0 0 0.3em #ffb2a229;
+}
+body.theme-dark.el-dark-hearth.el-dtext-coral.el-text-strong {
+  --el-text: #fec7bb;
+  --el-text-glow-p: 0 0 0.3em #fec7bb29;
+}
+body.theme-dark.el-dark-hearth.el-dtext-peach {
+  --el-text: #ffb48a;
+  --el-text-glow-p: 0 0 0.3em #ffb48a29;
+}
+body.theme-dark.el-dark-hearth.el-dtext-peach.el-text-strong {
+  --el-text: #fdc9ac;
+  --el-text-glow-p: 0 0 0.3em #fdc9ac29;
+}
+body.theme-dark.el-dark-hearth.el-dtext-amber {
+  --el-text: #fdb770;
+  --el-text-glow-p: 0 0 0.3em #fdb77029;
+}
+body.theme-dark.el-dark-hearth.el-dtext-amber.el-text-strong {
+  --el-text: #feca97;
+  --el-text-glow-p: 0 0 0.3em #feca9729;
+}
+body.theme-dark.el-dark-hearth.el-dtext-gold {
+  --el-text: #f1bd67;
+  --el-text-glow-p: 0 0 0.3em #f1bd6729;
+}
+body.theme-dark.el-dark-hearth.el-dtext-gold.el-text-strong {
+  --el-text: #ffcb79;
+  --el-text-glow-p: 0 0 0.3em #ffcb7929;
+}
+body.theme-dark.el-dark-oxblood.el-text-strong {
+  --el-text: #ffcca2;
+  --el-text-glow-p: 0 0 0.38em #ffcca24b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-rosecoral {
+  --el-text: #ffb4b5;
+  --el-text-glow-p: 0 0 0.38em #ffb4b54b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-rosecoral.el-text-strong {
+  --el-text: #fec9c9;
+  --el-text-glow-p: 0 0 0.38em #fec9c94b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-coral {
+  --el-text: #fdb6a8;
+  --el-text-glow-p: 0 0 0.38em #fdb6a84b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-coral.el-text-strong {
+  --el-text: #fecabe;
+  --el-text-glow-p: 0 0 0.38em #fecabe4b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-peach {
+  --el-text: #fdb891;
+  --el-text-glow-p: 0 0 0.38em #fdb8914b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-peach.el-text-strong {
+  --el-text: #feccb0;
+  --el-text-glow-p: 0 0 0.38em #feccb04b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-amber {
+  --el-text: #feba75;
+  --el-text-glow-p: 0 0 0.38em #feba754b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-amber.el-text-strong {
+  --el-text: #ffcd9d;
+  --el-text-glow-p: 0 0 0.38em #ffcd9d4b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-gold {
+  --el-text: #f3bf69;
+  --el-text-glow-p: 0 0 0.38em #f3bf694b;
+}
+body.theme-dark.el-dark-oxblood.el-dtext-gold.el-text-strong {
+  --el-text: #fecf83;
+  --el-text-glow-p: 0 0 0.38em #fecf834b;
+}
+body.theme-dark.el-dark-ember.el-text-strong {
+  --el-text: #feca7f;
+  --el-text-glow-p: 0 0 0.3em #feca7f29;
+}
+body.theme-dark.el-dark-ember.el-dtext-rosecoral {
+  --el-text: #feb0b1;
+  --el-text-glow-p: 0 0 0.3em #feb0b129;
+}
+body.theme-dark.el-dark-ember.el-dtext-rosecoral.el-text-strong {
+  --el-text: #fdc5c5;
+  --el-text-glow-p: 0 0 0.3em #fdc5c529;
+}
+body.theme-dark.el-dark-ember.el-dtext-coral {
+  --el-text: #ffb1a1;
+  --el-text-glow-p: 0 0 0.3em #ffb1a129;
+}
+body.theme-dark.el-dark-ember.el-dtext-coral.el-text-strong {
+  --el-text: #fdc6ba;
+  --el-text-glow-p: 0 0 0.3em #fdc6ba29;
+}
+body.theme-dark.el-dark-ember.el-dtext-peach {
+  --el-text: #ffb38a;
+  --el-text-glow-p: 0 0 0.3em #ffb38a29;
+}
+body.theme-dark.el-dark-ember.el-dtext-peach.el-text-strong {
+  --el-text: #fec7a8;
+  --el-text-glow-p: 0 0 0.3em #fec7a829;
+}
+body.theme-dark.el-dark-ember.el-dtext-amber {
+  --el-text: #fcb66f;
+  --el-text-glow-p: 0 0 0.3em #fcb66f29;
+}
+body.theme-dark.el-dark-ember.el-dtext-amber.el-text-strong {
+  --el-text: #fdc997;
+  --el-text-glow-p: 0 0 0.3em #fdc99729;
+}
+body.theme-dark.el-dark-ember.el-dtext-gold {
+  --el-text: #f0bc66;
+  --el-text-glow-p: 0 0 0.3em #f0bc6629;
+}
+body.theme-dark.el-dark-ember.el-dtext-gold.el-text-strong {
+  --el-text: #ffca74;
+  --el-text-glow-p: 0 0 0.3em #ffca7429;
+}
+body.theme-dark.el-dark-arcane.el-text-strong {
+  --el-text: #dbd6cc;
+}
+body.theme-dark.el-dark-arcane.el-dtext-rosecoral {
+  --el-text: #fdb6b7;
+}
+body.theme-dark.el-dark-arcane.el-dtext-rosecoral.el-text-strong {
+  --el-text: #fecaca;
+}
+body.theme-dark.el-dark-arcane.el-dtext-coral {
+  --el-text: #feb7a8;
+}
+body.theme-dark.el-dark-arcane.el-dtext-coral.el-text-strong {
+  --el-text: #ffcbbf;
+}
+body.theme-dark.el-dark-arcane.el-dtext-peach {
+  --el-text: #feb992;
+}
+body.theme-dark.el-dark-arcane.el-dtext-peach.el-text-strong {
+  --el-text: #ffccb1;
+}
+body.theme-dark.el-dark-arcane.el-dtext-amber {
+  --el-text: #ffba76;
+}
+body.theme-dark.el-dark-arcane.el-dtext-amber.el-text-strong {
+  --el-text: #fdcea0;
+}
+body.theme-dark.el-dark-arcane.el-dtext-gold {
+  --el-text: #f4c06a;
+}
+body.theme-dark.el-dark-arcane.el-dtext-gold.el-text-strong {
+  --el-text: #ffcf83;
+}
+body.theme-dark.el-dark-deepsea.el-text-strong {
+  --el-text: #ced7e2;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-rosecoral {
+  --el-text: #fdb6b7;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-rosecoral.el-text-strong {
+  --el-text: #fecaca;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-coral {
+  --el-text: #feb7a8;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-coral.el-text-strong {
+  --el-text: #ffcabf;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-peach {
+  --el-text: #feb891;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-peach.el-text-strong {
+  --el-text: #feccb0;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-amber {
+  --el-text: #feba75;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-amber.el-text-strong {
+  --el-text: #ffcd9d;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-gold {
+  --el-text: #f4bf69;
+}
+body.theme-dark.el-dark-deepsea.el-dtext-gold.el-text-strong {
+  --el-text: #fecf83;
 }
 
 .el-sw-honeyrust { --sw-bg: #faf6ec; --sw-text: #823303; --sw-muted: #7e594a; --sw-border: #d8d2c1; --sw-h1: #7a0d29; --sw-h2: #5f3601; --sw-link: #991a36; }
@@ -1177,12 +1747,16 @@ body.el-glow {
 }
 /* --- Body text: weight, glow and raised edge (Sean's eye tests, 2026-12-05).
    Only palettes that set them change anything: --el-text-weight, and the
-   shadows the build makes from textGlow/textRaise (--el-text-shadow-p, --el-raise-p).
+   shadows the build makes from textGlow/textRaise (--el-text-glow-p, --el-raise-p).
+   Each can be switched off in Style Settings (el-text-glow-off, el-raise-off).
    Obsidian makes bold = --font-weight + --bold-modifier, so bold stays bolder. --- */
 body {
-  --el-text-shadow: var(--el-text-shadow-p, none);
   --el-raise: var(--el-raise-p, 0 0 0 transparent);
+  --el-text-glow: var(--el-text-glow-p, 0 0 0 transparent);
+  --el-text-shadow: var(--el-raise), var(--el-text-glow);
 }
+body.el-text-glow-off { --el-text-glow: 0 0 0 transparent; }
+body.el-raise-off { --el-raise: 0 0 0 transparent; }
 .markdown-preview-view,
 .markdown-source-view.mod-cm6 .cm-scroller {
   --font-weight: var(--el-text-weight, var(--font-normal));
@@ -1317,7 +1891,7 @@ body.is-phone .callout[data-callout="note-toolbar"] { --cg-nt-item-font-size: 1e
     --text-faint: var(--el-text);
     --metadata-label-text-color: var(--el-text);
     --el-glow-strength: 0;
-    --el-text-shadow: none;
+    --el-text-glow: 0 0 0 transparent;
     --el-raise: 0 0 0 transparent;
   }
 }

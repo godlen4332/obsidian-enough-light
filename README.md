@@ -51,10 +51,12 @@ plugin, then open Settings → Style Settings → Enough Light. Without it you g
 Honey Rust and Espresso.
 
 - **Palettes**: light and dark, each with a sample of every choice.
-- **Accent and text colours**: the palette's accent or Obsidian's own, and
-  colours for bold, italic and highlights.
+- **Accent and text colours**: the palette's accent or Obsidian's own; a text
+  colour for dark and for light mode (each placed at the right contrast for
+  whichever palette you use); *Stronger text*; colours for bold, italic and
+  highlights.
 - **Layout**: the width of the text column.
-- **Effects**: heading glow, and the dark-mode ombre.
+- **Effects**: heading glow, text glow, raised letters, and the dark-mode ombre.
 - **Fonts**: four pairings (Atkinson Hyperlegible Next by default).
 - **Headings**: colour, size, font and weight for each level, with a live
   sample.

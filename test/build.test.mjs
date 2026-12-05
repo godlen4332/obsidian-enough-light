@@ -236,3 +236,16 @@ test('the community theme page wraps long links on a phone (0.0.15)', () => {
   // iPhone page sideways (Sean, 2026-11-27).
   assert.match(css, /\.community-modal-meta,\s*\.community-modal-readme \{\s*overflow-wrap: anywhere;/);
 });
+
+test('text colour menus and switches exist, and each choice has a rule per palette', () => {
+  for (const id of ['el-dark-text-colour', 'el-light-text-colour', 'el-text-strong', 'el-text-glow-off', 'el-raise-off']) {
+    assert.match(settings, new RegExp(`id: ${id}\\n`), id);
+  }
+  for (const p of PALETTES) {
+    const k = p.mode[0];
+    assert.ok(css.includes(`body.theme-${p.mode}.el-${p.mode}-${p.id}.el-text-strong`), `${p.id} strong`);
+    assert.ok(css.includes(`body.theme-${p.mode}.el-${p.mode}-${p.id}.el-${k}text-`), `${p.id} families`);
+  }
+  assert.match(css, /body\.el-text-glow-off \{ --el-text-glow: 0 0 0 transparent; \}/);
+  assert.match(css, /body\.el-raise-off \{ --el-raise: 0 0 0 transparent; \}/);
+});

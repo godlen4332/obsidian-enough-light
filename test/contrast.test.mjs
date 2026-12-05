@@ -59,3 +59,19 @@ for (const p of PALETTES) {
     assert.deepEqual(f, [], f.map(x => `${x.pair} ${x.ratio.toFixed(2)} < ${x.min}`).join('\n'));
   });
 }
+
+// Text colour choices (0.0.19): every family × strength, on every palette, clears
+// the body bar on every surface text sits on, and stays inside Sean's window.
+import { textVariants, TARGET } from '../src/text-colours.mjs';
+test('every text colour choice reads well on every palette and surface', () => {
+  for (const p of PALETTES) {
+    for (const v of textVariants(p)) {
+      for (const k of ['bg', 'bg2', 'calloutBg', 'codeBg']) {
+        const r = contrast(v.text, p[k]);
+        const label = `${p.id} ${v.family ?? 'own'}${v.strong ? ' strong' : ''} on ${k}: ${r.toFixed(2)}`;
+        assert.ok(r >= TARGET[p.mode][v.strong ? 'strong' : 'normal'] - 0.05, label);
+        assert.ok(r <= (p.mode === 'dark' ? 14 : 12), `${label} (too stark)`);
+      }
+    }
+  }
+});

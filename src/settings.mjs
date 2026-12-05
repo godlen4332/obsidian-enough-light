@@ -2,6 +2,7 @@
 // from PALETTES and the six heading sections from one template, so nothing is
 // written twice. scripts/build.mjs serialises this to the /* @settings */ YAML.
 import { PALETTES } from './palettes.mjs';
+import { TEXT_FAMILIES, TARGET } from './text-colours.mjs';
 
 const DEFAULT_SIZES = { 1: 2, 2: 1.6, 3: 1.3, 4: 1.15, 5: 1.05, 6: 1 };
 const lightDefault = PALETTES.find((p) => p.mode === 'light' && p.isDefault);
@@ -132,6 +133,24 @@ export const SETTINGS = {
       type: 'class-toggle',
       default: false,
     },
+    // Text colour families (Sean's eye tests, 2026-12-05): each is placed at the
+    // right contrast for whichever palette is live, so every choice reads well.
+    ...['dark', 'light'].map((mode) => ({
+      id: `el-${mode}-text-colour`,
+      title: `${mode === 'dark' ? 'Dark' : 'Light'} mode text colour`,
+      description: "Empty: the palette's own text colour.",
+      type: 'class-select',
+      allowEmpty: true,
+      default: '',
+      options: TEXT_FAMILIES[mode].map((f) => ({ label: f.label, value: `el-${mode[0]}text-${f.id}` })),
+    })),
+    {
+      id: 'el-text-strong',
+      title: 'Stronger text',
+      description: `More contrast: ${TARGET.dark.strong}:1 on dark pages, ${TARGET.light.strong}:1 on light ones.`,
+      type: 'class-toggle',
+      default: false,
+    },
     themedColour('el-bold-custom', 'Bold text colour', 'text'),
     themedColour('el-italic-custom', 'Italic text colour', 'text'),
     themedColour('el-highlight-custom', 'Highlight colour (==text==)', 'selection'),
@@ -151,6 +170,8 @@ export const SETTINGS = {
 
     { id: 'el-effects', title: 'Effects', type: 'heading', level: 1, collapsed: false },
     { id: 'el-glow', title: 'Heading glow', type: 'class-toggle', default: true },
+    { id: 'el-text-glow-off', title: 'Turn off text glow', description: 'For palettes whose body text glows.', type: 'class-toggle', default: false },
+    { id: 'el-raise-off', title: 'Turn off raised letters', description: 'For dark palettes whose letters sit slightly raised.', type: 'class-toggle', default: false },
     { id: 'el-ombre-page', title: 'Ombre page fade (dark mode)', type: 'class-toggle', default: false },
     { id: 'el-ombre-headings', title: 'Ombre headings (dark mode)', type: 'class-toggle', default: false },
 

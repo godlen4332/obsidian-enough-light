@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { PALETTES } from '../src/palettes.mjs';
 import { onAccent } from '../src/contrast.mjs';
 import { SETTINGS, aboutItem } from '../src/settings.mjs';
+import { textVariants } from '../src/text-colours.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -45,7 +46,7 @@ export function textShadows(p) {
     ? `0 -${o}px 0 rgba(255, 244, 224, ${f(0.28 * r)}), 0 ${f(o * 1.5)}px ${o}px rgba(0, 0, 0, ${f(0.7 * r)})`
     : `-${o}px -${o}px 0 rgba(255, 255, 255, ${f(0.9 * r)}), ${o}px ${o}px ${o}px rgba(70, 35, 0, ${f(0.35 * r)})`) : '';
   const glow = g > 0 ? `0 0 ${f(0.2 + 0.4 * g)}em ${p.text}${Math.round(0.65 * g * 255).toString(16).padStart(2, '0')}` : '';
-  return { raise, text: [raise, glow].filter(Boolean).join(', ') };
+  return { raise, glow };
 }
 export function paletteVars(p) {
   const skip = new Set(['id', 'name', 'mode', 'isDefault', 'ombre', 'glow', 'textGlow', 'textRaise']);
@@ -54,9 +55,9 @@ export function paletteVars(p) {
     .map(([k, v]) => `  --el-${kebab(k)}: ${v};`);
   lines.push(`  --el-on-accent: ${onAccent(p)};`);
   lines.push(`  --el-glow: ${p.glow};`);
-  const { raise, text } = textShadows(p);
+  const { raise, glow } = textShadows(p);
   if (raise) lines.push(`  --el-raise-p: ${raise};`);
-  if (text) lines.push(`  --el-text-shadow-p: ${text};`);
+  if (glow) lines.push(`  --el-text-glow-p: ${glow};`);
   if (p.ombre) {
     lines.push(`  --el-ombre-page-from: ${p.ombre.pageFrom};`, `  --el-ombre-page-to: ${p.ombre.pageTo};`);
     lines.push(`  --el-ombre-h1-a: ${p.ombre.h1[0]};`, `  --el-ombre-h1-b: ${p.ombre.h1[1]};`);
@@ -72,6 +73,25 @@ export function paletteCss() {
     if (p.isDefault) sel.unshift(`body.theme-${p.mode}`);
     return `/* ${p.name} (${p.mode}${p.isDefault ? ', default' : ''}) */\n${sel.join(',\n')} {\n${paletteVars(p)}\n}`;
   }).join('\n\n');
+}
+
+// ---------- Text colour and strength choices (Style Settings) ----------
+// One rule per palette × family × strength. The default palette also answers
+// with no palette class (like its main block); a palette's own rule carries one
+// more class, so it always wins over the default's.
+export function textVariantCss() {
+  const rules = [];
+  for (const p of PALETTES) {
+    const bases = [`body.theme-${p.mode}.el-${p.mode}-${p.id}`];
+    if (p.isDefault) bases.unshift(`body.theme-${p.mode}`);
+    for (const v of textVariants(p)) {
+      const cls = `${v.family ? `.el-${p.mode[0]}text-${v.family}` : ''}${v.strong ? '.el-text-strong' : ''}`;
+      const { glow } = textShadows({ ...p, text: v.text });
+      const body = [`  --el-text: ${v.text};`, ...(glow ? [`  --el-text-glow-p: ${glow};`] : [])].join('\n');
+      rules.push(`${bases.map((s) => s + cls).join(',\n')} {\n${body}\n}`);
+    }
+  }
+  return rules.join('\n');
 }
 
 // ---------- Settings swatches: each palette's own colours, for its preview chip ----------
@@ -141,6 +161,7 @@ export function buildCss({ fonts = true } = {}) {
     fonts ? fontFaceCss() : '',
     '/* ===== Palettes (generated from src/palettes.mjs) ===== */',
     paletteCss(),
+    textVariantCss(),
     swatchCss(),
     layers,
   ].filter(Boolean).join('\n\n') + '\n';
