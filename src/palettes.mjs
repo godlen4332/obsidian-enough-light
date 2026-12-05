@@ -104,64 +104,64 @@ export const PALETTES = [
   },
   // ---------- DARK ----------
   {
-    // Sean's eye tests (2026-12-05), his first dark 5/5: coral text at 9:1, weight 600, soft glow,
-    // slightly raised; headings brighter and more golden than the text (peach, gold, rose), weight 700.
+    // Sean's eye tests (2026-12-05), his first dark 5/5: coffee page, rose coral text at 9:1, weight 600,
+    // soft glow, slightly raised. Headings peach, gold, rose, amber. Default dark palette.
     id: 'espresso', name: 'Espresso', mode: 'dark', isDefault: true,
     bg: '#1e130a', bg2: '#27190e', text: '#fe9b9b', muted: '#af8483', border: '#3d2c1e',
-    h1: '#ffcd9d', h2: '#fed260', h3: '#ffbec1', h4: '#f2cd71', h5: '#d89d9c', h6: '#b7908f',
+    h1: '#febb8d', h2: '#f7c143', h3: '#fdb1b9', h4: '#feb663', h5: '#d89d9c', h6: '#b7908f',
     link: '#f2b057', accent: '#f47a7d',
     tagBg: '#3f1c1d', tagFg: '#fda6a5', calloutBg: '#28180b', codeBg: '#26180d', selection: '#5d2628',
-    toolbar: '#2c1c0e', toolbarText: '#fed260', today: '#ffcd9d',
+    toolbar: '#2c1c0e', toolbarText: '#f7c143', today: '#febb8d',
     glow: 0.26, textWeight: 600, headWeight: 700, textGlow: 0.3, textRaise: 0.25,
-    ombre: { pageFrom: '#1e130a', pageTo: '#25120b', h1: ['#ffcd9d', '#fed260'], h2: ['#fed260', '#ffbec1'] },
+    ombre: { pageFrom: '#1e130a', pageTo: '#25120b', h1: ['#febb8d', '#f7c143'], h2: ['#f7c143', '#fdb1b9'] },
   },
   {
-    // Sean's eye tests (2026-12-05), rated 5/5 pleasing and easy: peach text at 9:1, weight 600, faint
-    // glow, slightly raised; headings strong gold and rose, weight 600, faint glow.
+    // Sean's eye tests (2026-12-05), rated 5/5: wine page, peach text at 9:1, faint glow, slightly raised.
+    // Headings gold, rose, amber, coral.
     id: 'burgundy', name: 'Burgundy', mode: 'dark', isDefault: false,
-    bg: '#231115', bg2: '#2c171b', text: '#fe9f6e', muted: '#af8672', border: '#43292e',
-    h1: '#febd4e', h2: '#f8c212', h3: '#ffaba0', h4: '#eebc2b', h5: '#d9a184', h6: '#b89380',
-    link: '#f3b158', accent: '#ef8449',
-    tagBg: '#421f0d', tagFg: '#feac83', calloutBg: '#2e151b', codeBg: '#2b151a', selection: '#5d2d12',
-    toolbar: '#32191f', toolbarText: '#f8c212', today: '#febd4e',
+    bg: '#28101c', bg2: '#311623', text: '#fe9f6e', muted: '#b18773', border: '#492838',
+    h1: '#f9c345', h2: '#febac1', h3: '#fdba6d', h4: '#fdb6a9', h5: '#daa286', h6: '#b99482',
+    link: '#f5b35a', accent: '#ef8449',
+    tagBg: '#491e05', tagFg: '#fdb18a', calloutBg: '#331424', codeBg: '#301422', selection: '#5f2f14',
+    toolbar: '#371827', toolbarText: '#febac1', today: '#f9c345',
     glow: 0.1, textWeight: 600, headWeight: 600, textGlow: 0.15, textRaise: 0.25,
-    ombre: { pageFrom: '#231115', pageTo: '#27111d', h1: ['#febd4e', '#f8c212'], h2: ['#f8c212', '#ffaba0'] },
+    ombre: { pageFrom: '#28101c', pageTo: '#2a1127', h1: ['#f9c345', '#febac1'], h2: ['#febac1', '#fdba6d'] },
   },
   {
-    // Sean's eye tests (2026-12-05): four 5/5 pairs on this page; coral text at 9:1, weight 600,
-    // soft glow, slightly raised; headings brighter and golder (apricot, gold, rose).
+    // Sean's eye tests (2026-12-05), four 5/5 pairs: red-brown page, coral text at 9:1.
+    // Headings apricot, rose, gold, peach.
     id: 'hearth', name: 'Hearth', mode: 'dark', isDefault: false,
-    bg: '#21130f', bg2: '#2a1914', text: '#ff9d86', muted: '#b0857b', border: '#412b25',
-    h1: '#ffc57c', h2: '#fdca3a', h3: '#fdb6b2', h4: '#f0c557', h5: '#daa091', h6: '#b89188',
-    link: '#f3b158', accent: '#f37e63',
-    tagBg: '#411f17', tagFg: '#ffab96', calloutBg: '#2c1812', codeBg: '#291813', selection: '#5e2a1e',
-    toolbar: '#301b16', toolbarText: '#fdca3a', today: '#ffc57c',
+    bg: '#26140d', bg2: '#2f1a12', text: '#ff9d86', muted: '#b2877c', border: '#472d22',
+    h1: '#fdbfa3', h2: '#febbc1', h3: '#f5bf40', h4: '#feb989', h5: '#dca293', h6: '#ba938a',
+    link: '#f6b35b', accent: '#f37e63',
+    tagBg: '#471f16', tagFg: '#feaf9d', calloutBg: '#31190f', codeBg: '#2e1910', selection: '#612c20',
+    toolbar: '#351c13', toolbarText: '#febbc1', today: '#fdbfa3',
     glow: 0.26, textWeight: 600, headWeight: 700, textGlow: 0.25, textRaise: 0.25,
-    ombre: { pageFrom: '#21130f', pageTo: '#271213', h1: ['#ffc57c', '#fdca3a'], h2: ['#fdca3a', '#fdb6b2'] },
+    ombre: { pageFrom: '#26140d', pageTo: '#2d1312', h1: ['#fdbfa3', '#febbc1'], h2: ['#febbc1', '#f5bf40'] },
   },
   {
-    // Sean's eye tests (2026-12-05): rose coral text at 9:1 (pleasing 5), weight 600, soft glow,
-    // slightly raised; headings brighter and golder (peach, gold, rose).
+    // Sean's eye tests (2026-12-05): deep red page, glowing amber text at 10:1 (pleasing 5).
+    // Headings rose, gold, coral, peach.
     id: 'oxblood', name: 'Oxblood', mode: 'dark', isDefault: false,
-    bg: '#2d0f0d', bg2: '#371512', text: '#fe9f9e', muted: '#b08685', border: '#4f2724',
-    h1: '#fec79d', h2: '#fecd44', h3: '#feb7c2', h4: '#f2c859', h5: '#dba1a0', h6: '#b99392',
-    link: '#f5b35b', accent: '#f47a7c',
-    tagBg: '#4d181b', tagFg: '#fdacab', calloutBg: '#381311', codeBg: '#351411', selection: '#622b2c',
-    toolbar: '#3d1714', toolbarText: '#fecd44', today: '#fec79d',
-    glow: 0.26, textWeight: 600, headWeight: 700, textGlow: 0.25, textRaise: 0.25,
-    ombre: { pageFrom: '#2d0f0d', pageTo: '#320d17', h1: ['#fec79d', '#fecd44'], h2: ['#fecd44', '#feb7c2'] },
+    bg: '#320f0d', bg2: '#3c1512', text: '#f5b682', muted: '#a98d78', border: '#542824',
+    h1: '#fdbec4', h2: '#fcc648', h3: '#fdb8ad', h4: '#febb8d', h5: '#cfaa8d', h6: '#b29a86',
+    link: '#f8b65d', accent: '#e78b30',
+    tagBg: '#482500', tagFg: '#ffb87c', calloutBg: '#3e1311', codeBg: '#3b1411', selection: '#5f360b',
+    toolbar: '#421714', toolbarText: '#fcc648', today: '#fdbec4',
+    glow: 0.26, textWeight: 600, headWeight: 700, textGlow: 0.45, textRaise: 0.25,
+    ombre: { pageFrom: '#320f0d', pageTo: '#370d18', h1: ['#fdbec4', '#fcc648'], h2: ['#fcc648', '#fdb8ad'] },
   },
   {
-    // Warm brown "embers" paper; gold, copper, rose headings, no blue (kept apart from Arcane, 2026-11-08).
-    // 2026-12-05: rose coral text at 9:1 (Sean rated cream text lower), amber H4 replaces the green one, his text recipe.
+    // Warm brown "embers" paper, no blue (kept apart from Arcane, 2026-11-08). 2026-12-05: gold text at 9:1
+    // (Sean rated cream text lower); headings coral, peach, rose, orange.
     id: 'ember', name: 'Ember', mode: 'dark', isDefault: false,
-    bg: '#1f1611', bg2: '#271c15', text: '#fe9f9e', muted: '#b5a490', border: '#3d2d22',
-    h1: '#f2c35b', h2: '#f08a4b', h3: '#e88aa0', h4: '#f5b581', h5: '#d8cbb6', h6: '#b5a490',
-    link: '#f5b15f', accent: '#d08a2a',
-    tagBg: '#3a2618', tagFg: '#f2b36b', calloutBg: '#2a1d16', codeBg: '#261b15', selection: '#5a3a1c',
-    toolbar: '#2c1f16', toolbarText: '#f2c35b', today: '#f08a4b',
-    glow: 0.5, textWeight: 600, headWeight: 700, textGlow: 0.25, textRaise: 0.25,
-    ombre: { pageFrom: '#1f1611', pageTo: '#2a1410', h1: ['#f2c35b', '#f08a4b'], h2: ['#f08a4b', '#e88aa0'] },
+    bg: '#1f1611', bg2: '#281c16', text: '#ebae51', muted: '#a68d69', border: '#3f2f26',
+    h1: '#fdbcb0', h2: '#febd92', h3: '#ffb2bb', h4: '#feb697', h5: '#cda977', h6: '#b09879',
+    link: '#f5b35a', accent: '#da950a',
+    tagBg: '#39280d', tagFg: '#f1b965', calloutBg: '#2a1b13', codeBg: '#271b14', selection: '#543600',
+    toolbar: '#2e1f17', toolbarText: '#febd92', today: '#fdbcb0',
+    glow: 0.3, textWeight: 600, headWeight: 700, textGlow: 0.25, textRaise: 0.25,
+    ombre: { pageFrom: '#1f1611', pageTo: '#261612', h1: ['#fdbcb0', '#febd92'], h2: ['#febd92', '#ffb2bb'] },
   },
   {
     id: 'arcane', name: 'Arcane', mode: 'dark', isDefault: false,

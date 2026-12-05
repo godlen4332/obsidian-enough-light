@@ -31,11 +31,11 @@ Light and dark are chosen separately.
 - **Slate**: cool blue-grey
 - **Sage**: soft green
 - **Daylight**: bright white
-- **Espresso** (dark, default): dark coffee, coral text
+- **Espresso** (dark, default): dark coffee, rose coral text
 - **Burgundy**: dark wine, peach text
 - **Hearth**: dark red-brown, coral text
-- **Oxblood**: deep red, rose text
-- **Ember**: warm brown, rose text
+- **Oxblood**: deep red, glowing amber text
+- **Ember**: warm brown, gold text
 - **Arcane**: teal and magenta with a soft glow
 - **Deep Sea**: navy
 
