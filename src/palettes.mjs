@@ -69,7 +69,8 @@ export const PALETTES = [
     glow: 0.3,
   },
   {
-    // Sean's eye tests (2026-12-05): Honey page, rich rust text at 8:1 with a soft glow;
+    // Sean's eye tests (2026-12-05): Honey page, rich rust text at 8:1 with a soft glow, weight 600
+    // (at 400 he rated it easy-to-read 3/5; every 600 pair scored 4-5);
     // headings redder and darker than the text (wine, walnut, plum, olive-gold), weight 600, no heading glow.
     id: 'honeyrust', name: 'Honey Rust', mode: 'light', isDefault: false,
     bg: '#faf6ec', bg2: '#f3ecd9', text: '#823303', muted: '#7e594a', border: '#d8d2c1',
@@ -77,7 +78,7 @@ export const PALETTES = [
     link: '#991a36', accent: '#a24102',
     tagBg: '#f6d3c5', tagFg: '#7e3000', calloutBg: '#f3ecdb', codeBg: '#f3eee0', selection: '#eec489',
     toolbar: '#efcc83', toolbarText: '#5f320e', today: '#a21d11',
-    glow: 0, textWeight: 400, headWeight: 600, textGlow: 0.3, textRaise: 0,
+    glow: 0, textWeight: 600, headWeight: 600, textGlow: 0.3, textRaise: 0,
   },
   {
     // Sean's eye tests (2026-12-05): deep butter page, red-brown text at 7:1, weight 600, soft glow;
