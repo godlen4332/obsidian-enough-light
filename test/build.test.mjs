@@ -151,7 +151,7 @@ test("every chip carries its own palette's colours, and the live palette gets an
   // The live chip is marked with a tick, not only by its frame.
   assert.match(css, /\.el-sw-honeyrust \.el-sw-name::before[^{]*\{[^}]*content: "✓ "/);
   // No class set yet: the default palette's chip is the live one.
-  assert.match(css, /body:not\(\.el-light-slate\)[^{]*\.el-sw-honeyrust/);
+  assert.match(css, /body(:not\(\.el-light-[a-z]+\))*:not\(\.el-light-slate\)[^{]*\.el-sw-honeyrust/);
 });
 
 test('heading preview sits first under Headings and reads the same variables as notes', () => {
