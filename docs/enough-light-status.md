@@ -1,6 +1,9 @@
 # Enough Light — status / resume point
 
-**Updated:** 2026-11-08 19:40 PT · **Version:** v0.05 (`master`, pushed) · tests 29/29
+**Updated:** 2026-12-08 · **Version:** 0.0.19 (`master` 4d520cb, released, CI 63/63 green) · no open issues or PRs
+
+> **Resuming from another tool?** Read the newest dated sections at the bottom first (0.0.17–0.0.19, then "Open").
+> Sean's colour rules and test history live in the vault note `projects/Project Enough Light - colour preferences.md`.
 
 ## Where things are
 - Live vault: `~/obs 2025-04-13/obs-2025-04-13` (NOT `~/Documents/obsidian-SRC` — that one was touched by
@@ -185,3 +188,21 @@ Public listing: not in community-css-themes.json as of 2026-11-27 08:25 UTC; nex
 - Sean to check: iPhone no sideways scroll, top line says 0.0.16; Mac palette picker + samples as one card.
 - Decided: colour pickers apply on Save (Style Settings behaviour), live with it. iPhone gets the theme via
   Obsidian Sync (Themes and snippets on), not BRAT. Size warning accepted.
+
+## 0.0.17–0.0.19 (2026-12-05) — Sean's eye-test picks become the theme
+- Source: ~350 ratings on the eye-test page; rules, likes/dislikes and heuristics are in the vault note
+  `projects/Project Enough Light - colour preferences.md` (start there before any colour work).
+- **0.0.17:** defaults Honey Rust (light) and Espresso (dark), font pairing D (Atkinson Hyperlegible Next + Mono).
+  Added Deep Butter, Cream Porcelain (light), Burgundy, Hearth, Oxblood (dark); Ember fixed. Menus list Sean's
+  palettes first, cool ones last. 14 palettes (7 light, 7 dark).
+- **0.0.18:** dark palettes looked alike ("bunching"); each now has its own text family and page shift.
+- **0.0.19:** text colour menus (`src/text-colours.mjs`; built at 9.5:1 dark / 7.5:1 light on the live palette's
+  worst surface), *Stronger text* toggle (11:1 / 9:1), switches to turn off text glow and raised letters.
+- Optional palette keys: textWeight, headWeight, textGlow, textRaise (see header of `src/palettes.mjs`).
+- Branch `eye-test-palettes` is fully merged; the remote copy can be deleted (`git push origin --delete eye-test-palettes`).
+- Share link: `obsidian://show-theme?name=Enough%20Light`.
+
+## Open (2026-12-08)
+- Nothing in progress. Next ideas, only if Sean asks: the "Testing that would help next" list in the vault note
+  (live in it for days, iPhone, night mode, long reading, colour-vision check on heading families).
+- Known, unconfirmed: the phone-width preview shows pale sidebar text; likely the preview tool, not checked on a phone.
