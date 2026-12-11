@@ -27,7 +27,7 @@ Ordered by value. Most are checks by eye first; a theme change follows only if t
 8. **Colour-vision check** on heading families and named colours (#9).
 9. **PDF export**: glow, raised letters and paper colour in print (#10).
 
-Also open: possible empty per-heading font bug (#11); ideas backlog (#12).
+Also open: possible empty per-heading font bug (#11); ideas backlog (#12); text on red buttons with the Obsidian-accent toggle (#13); EL Mono C weights in pairing C (#14).
 
 ## Outside the theme
 

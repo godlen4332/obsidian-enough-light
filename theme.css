@@ -517,22 +517,22 @@ body.theme-light.el-light-honeyrust {
   --el-head-weight: 600;
   --el-on-accent: #faf6ec;
   --el-glow: 0;
-  --color-red: #af3d37;
-  --color-red-rgb: 175, 61, 55;
-  --color-orange: #a04d01;
-  --color-orange-rgb: 160, 77, 1;
-  --color-yellow: #825e08;
-  --color-yellow-rgb: 130, 94, 8;
-  --color-green: #406f2e;
-  --color-green-rgb: 64, 111, 46;
-  --color-cyan: #126f6d;
-  --color-cyan-rgb: 18, 111, 109;
-  --color-blue: #2f679a;
-  --color-blue-rgb: 47, 103, 154;
-  --color-purple: #7b5591;
-  --color-purple-rgb: 123, 85, 145;
-  --color-pink: #9c486c;
-  --color-pink-rgb: 156, 72, 108;
+  --color-red: #a83630;
+  --color-red-rgb: 168, 54, 48;
+  --color-orange: #964806;
+  --color-orange-rgb: 150, 72, 6;
+  --color-yellow: #7a5805;
+  --color-yellow-rgb: 122, 88, 5;
+  --color-green: #3a6928;
+  --color-green-rgb: 58, 105, 40;
+  --color-cyan: #056967;
+  --color-cyan-rgb: 5, 105, 103;
+  --color-blue: #296193;
+  --color-blue-rgb: 41, 97, 147;
+  --color-purple: #744f8a;
+  --color-purple-rgb: 116, 79, 138;
+  --color-pink: #954166;
+  --color-pink-rgb: 149, 65, 102;
   --el-text-glow-p: 0 0 0.32em #82330332;
 }
 
@@ -563,22 +563,22 @@ body.theme-light.el-light-deepbutter {
   --el-head-weight: 700;
   --el-on-accent: #fbe9b0;
   --el-glow: 0.29;
-  --color-red: #ad3c35;
-  --color-red-rgb: 173, 60, 53;
-  --color-orange: #9d4c08;
-  --color-orange-rgb: 157, 76, 8;
-  --color-yellow: #805c03;
-  --color-yellow-rgb: 128, 92, 3;
-  --color-green: #3e6e2d;
-  --color-green-rgb: 62, 110, 45;
-  --color-cyan: #116e6c;
-  --color-cyan-rgb: 17, 110, 108;
-  --color-blue: #2e6699;
-  --color-blue-rgb: 46, 102, 153;
-  --color-purple: #79538f;
-  --color-purple-rgb: 121, 83, 143;
-  --color-pink: #9a466b;
-  --color-pink-rgb: 154, 70, 107;
+  --color-red: #a6342f;
+  --color-red-rgb: 166, 52, 47;
+  --color-orange: #944602;
+  --color-orange-rgb: 148, 70, 2;
+  --color-yellow: #785601;
+  --color-yellow-rgb: 120, 86, 1;
+  --color-green: #386726;
+  --color-green-rgb: 56, 103, 38;
+  --color-cyan: #006765;
+  --color-cyan-rgb: 0, 103, 101;
+  --color-blue: #265f91;
+  --color-blue-rgb: 38, 95, 145;
+  --color-purple: #724e88;
+  --color-purple-rgb: 114, 78, 136;
+  --color-pink: #934064;
+  --color-pink-rgb: 147, 64, 100;
   --el-text-glow-p: 0 0 0.32em #783c2932;
 }
 
@@ -609,22 +609,22 @@ body.theme-light.el-light-creamporcelain {
   --el-head-weight: 700;
   --el-on-accent: #fef7e1;
   --el-glow: 0.2;
-  --color-red: #af3e37;
-  --color-red-rgb: 175, 62, 55;
-  --color-orange: #a14d03;
-  --color-orange-rgb: 161, 77, 3;
-  --color-yellow: #825e08;
-  --color-yellow-rgb: 130, 94, 8;
-  --color-green: #41702f;
-  --color-green-rgb: 65, 112, 47;
-  --color-cyan: #14706e;
-  --color-cyan-rgb: 20, 112, 110;
-  --color-blue: #30689b;
-  --color-blue-rgb: 48, 104, 155;
-  --color-purple: #7b5692;
-  --color-purple-rgb: 123, 86, 146;
-  --color-pink: #9d486d;
-  --color-pink-rgb: 157, 72, 109;
+  --color-red: #a83731;
+  --color-red-rgb: 168, 55, 49;
+  --color-orange: #984800;
+  --color-orange-rgb: 152, 72, 0;
+  --color-yellow: #7a5905;
+  --color-yellow-rgb: 122, 89, 5;
+  --color-green: #3a6928;
+  --color-green-rgb: 58, 105, 40;
+  --color-cyan: #056967;
+  --color-cyan-rgb: 5, 105, 103;
+  --color-blue: #296193;
+  --color-blue-rgb: 41, 97, 147;
+  --color-purple: #74508a;
+  --color-purple-rgb: 116, 80, 138;
+  --color-pink: #954266;
+  --color-pink-rgb: 149, 66, 102;
   --el-text-glow-p: 0 0 0.32em #83340432;
 }
 
@@ -653,22 +653,22 @@ body.theme-light.el-light-honey {
   --el-today: #7a3a10;
   --el-on-accent: #faf6ec;
   --el-glow: 0.35;
-  --color-red: #ae3c36;
-  --color-red-rgb: 174, 60, 54;
-  --color-orange: #9f4b00;
-  --color-orange-rgb: 159, 75, 0;
-  --color-yellow: #805d04;
-  --color-yellow-rgb: 128, 93, 4;
-  --color-green: #3f6e2d;
-  --color-green-rgb: 63, 110, 45;
-  --color-cyan: #116e6c;
-  --color-cyan-rgb: 17, 110, 108;
-  --color-blue: #2e6699;
-  --color-blue-rgb: 46, 102, 153;
-  --color-purple: #7a5490;
-  --color-purple-rgb: 122, 84, 144;
-  --color-pink: #9b466b;
-  --color-pink-rgb: 155, 70, 107;
+  --color-red: #a6352f;
+  --color-red-rgb: 166, 53, 47;
+  --color-orange: #954704;
+  --color-orange-rgb: 149, 71, 4;
+  --color-yellow: #795703;
+  --color-yellow-rgb: 121, 87, 3;
+  --color-green: #386826;
+  --color-green-rgb: 56, 104, 38;
+  --color-cyan: #026866;
+  --color-cyan-rgb: 2, 104, 102;
+  --color-blue: #276092;
+  --color-blue-rgb: 39, 96, 146;
+  --color-purple: #734e89;
+  --color-purple-rgb: 115, 78, 137;
+  --color-pink: #944065;
+  --color-pink-rgb: 148, 64, 101;
 }
 
 /* Slate (light) */
@@ -696,22 +696,22 @@ body.theme-light.el-light-slate {
   --el-today: #1d4a7a;
   --el-on-accent: #eef1f4;
   --el-glow: 0.25;
-  --color-red: #ab3a33;
-  --color-red-rgb: 171, 58, 51;
-  --color-orange: #9b4b04;
-  --color-orange-rgb: 155, 75, 4;
-  --color-yellow: #7f5b01;
-  --color-yellow-rgb: 127, 91, 1;
-  --color-green: #3d6c2b;
-  --color-green-rgb: 61, 108, 43;
-  --color-cyan: #0c6c6a;
-  --color-cyan-rgb: 12, 108, 106;
-  --color-blue: #2c6496;
-  --color-blue-rgb: 44, 100, 150;
-  --color-purple: #78528e;
-  --color-purple-rgb: 120, 82, 142;
-  --color-pink: #994469;
-  --color-pink-rgb: 153, 68, 105;
+  --color-red: #a4332e;
+  --color-red-rgb: 164, 51, 46;
+  --color-orange: #934500;
+  --color-orange-rgb: 147, 69, 0;
+  --color-yellow: #775500;
+  --color-yellow-rgb: 119, 85, 0;
+  --color-green: #376625;
+  --color-green-rgb: 55, 102, 37;
+  --color-cyan: #0c6563;
+  --color-cyan-rgb: 12, 101, 99;
+  --color-blue: #255e90;
+  --color-blue-rgb: 37, 94, 144;
+  --color-purple: #714c87;
+  --color-purple-rgb: 113, 76, 135;
+  --color-pink: #923e63;
+  --color-pink-rgb: 146, 62, 99;
 }
 
 /* Sage (light) */
@@ -739,22 +739,22 @@ body.theme-light.el-light-sage {
   --el-today: #8a3f16;
   --el-on-accent: #f0f3ea;
   --el-glow: 0.3;
-  --color-red: #ac3a34;
-  --color-red-rgb: 172, 58, 52;
-  --color-orange: #9c4b05;
-  --color-orange-rgb: 156, 75, 5;
-  --color-yellow: #7f5b01;
-  --color-yellow-rgb: 127, 91, 1;
-  --color-green: #3d6d2b;
-  --color-green-rgb: 61, 109, 43;
-  --color-cyan: #0e6d6b;
-  --color-cyan-rgb: 14, 109, 107;
-  --color-blue: #2d6598;
-  --color-blue-rgb: 45, 101, 152;
-  --color-purple: #78538e;
-  --color-purple-rgb: 120, 83, 142;
-  --color-pink: #99456a;
-  --color-pink-rgb: 153, 69, 106;
+  --color-red: #a5332e;
+  --color-red-rgb: 165, 51, 46;
+  --color-orange: #934500;
+  --color-orange-rgb: 147, 69, 0;
+  --color-yellow: #775500;
+  --color-yellow-rgb: 119, 85, 0;
+  --color-green: #376625;
+  --color-green-rgb: 55, 102, 37;
+  --color-cyan: #0d6664;
+  --color-cyan-rgb: 13, 102, 100;
+  --color-blue: #255e90;
+  --color-blue-rgb: 37, 94, 144;
+  --color-purple: #714d87;
+  --color-purple-rgb: 113, 77, 135;
+  --color-pink: #923f63;
+  --color-pink-rgb: 146, 63, 99;
 }
 
 /* Daylight (light) */
@@ -782,22 +782,22 @@ body.theme-light.el-light-daylight {
   --el-today: #a3289e;
   --el-on-accent: #ffffff;
   --el-glow: 0.3;
-  --color-red: #b4413a;
-  --color-red-rgb: 180, 65, 58;
-  --color-orange: #a65000;
-  --color-orange-rgb: 166, 80, 0;
-  --color-yellow: #876103;
-  --color-yellow-rgb: 135, 97, 3;
-  --color-green: #437332;
-  --color-green-rgb: 67, 115, 50;
-  --color-cyan: #197471;
-  --color-cyan-rgb: 25, 116, 113;
-  --color-blue: #336b9e;
-  --color-blue-rgb: 51, 107, 158;
-  --color-purple: #7f5995;
-  --color-purple-rgb: 127, 89, 149;
-  --color-pink: #a14b70;
-  --color-pink-rgb: 161, 75, 112;
+  --color-red: #ac3b34;
+  --color-red-rgb: 172, 59, 52;
+  --color-orange: #9c4b05;
+  --color-orange-rgb: 156, 75, 5;
+  --color-yellow: #7f5c02;
+  --color-yellow-rgb: 127, 92, 2;
+  --color-green: #3e6d2c;
+  --color-green-rgb: 62, 109, 44;
+  --color-cyan: #0e6d6b;
+  --color-cyan-rgb: 14, 109, 107;
+  --color-blue: #2d6598;
+  --color-blue-rgb: 45, 101, 152;
+  --color-purple: #78538f;
+  --color-purple-rgb: 120, 83, 143;
+  --color-pink: #9a456a;
+  --color-pink-rgb: 154, 69, 106;
 }
 
 /* Espresso (dark, default) */
@@ -1817,10 +1817,13 @@ body.theme-dark {
   --code-background: var(--el-code-bg);
   --code-normal: var(--el-text);
   /* Code highlighting (0.0.20): every token colour is one of the palette's
-     eight named colours (5:1 light, 6:1 dark on the code block) or faint/muted
+     eight named colours (5.5:1 light, 6:1 dark on the code block) or faint/muted
      text (so high-contrast mode, which raises those, raises comments too), so
      no snippet or Obsidian default can slip in an unreadable one. Same token
      → colour mapping as Obsidian's own, so code reads the way users expect. */
+  /* Obsidian's quote callout is a fixed grey (#9e9e9e, ~2.3:1 on light
+     callouts); muted is held to 4.5:1 on the callout background. */
+  --callout-quote: var(--el-muted);
   --code-comment: var(--text-faint);
   --code-punctuation: var(--text-muted);
   --code-function: var(--color-yellow);

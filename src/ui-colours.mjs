@@ -24,11 +24,26 @@ export const UI_HUES = {
   pink: { H: 355, C: 0.12 },
 };
 
-// Contrast on the hardest surface. 5:1 / 6:1 clear the 4.5:1 text bar with
+// Contrast on the hardest surface. 5.5:1 / 6:1 clear the 4.5:1 text bar with
 // room to spare, so the same colours serve as code-highlighting text, not just
 // icons (3:1), and stay under the body text (light 7.5:1, dark 9.5:1) so they
-// never shout over it.
-export const UI_TARGET = { light: 5, dark: 6 };
+// never shout over it. Light is 5.5, not 5: Obsidian tints a destructive
+// button 10% red and a hovered menu item 7% text colour, and at 5:1 the red
+// "Delete" on those tints fell to ~4.4:1 (review, 0.0.20).
+export const UI_TARGET = { light: 5.5, dark: 6 };
+
+// Tinted states Obsidian lays over the sidebar colour: [what, colour key or
+// 'red', alpha]. Tests hold every named colour to 4.5:1 on these too.
+export const UI_TINTS = [
+  ['destructive button (10% red)', 'red', 0.10],
+  ['hovered menu item (7% text)', 'text', 0.07],
+];
+
+/** fg at alpha over bg, composited in sRGB. */
+export function over(fg, bg, alpha) {
+  const ch = (h, i) => parseInt(h.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(ch(fg, i) * alpha + ch(bg, i) * (1 - alpha)).toString(16).padStart(2, '0')).join('');
+}
 
 // Every surface these colours land on: page, sidebar, callout and code block.
 export const UI_SURFACES = ['bg', 'bg2', 'calloutBg', 'codeBg'];

@@ -62,7 +62,9 @@ WCAG contrast against the real background (for ombre: the worst point of both gr
 
 - Body text **≥ 7:1** on page, sidebar, callout and code backgrounds.
 - Headings, links, tags, muted text, placeholders **≥ 4.5:1**; headings aim for ≥ 5.5:1.
-- Named colours (callout icons, code highlighting) **≥ 4.5:1** on every surface (§9).
+- Named colours (callout icons, code highlighting) **≥ 4.5:1** on page, sidebar, callout and code backgrounds and on
+  Obsidian's tinted states (destructive button, hovered menu item) (§9). Not held: code tokens inside a text
+  selection, a temporary state.
 - UI marks (cursor, checkbox, focus ring) **≥ 3:1**.
 - Glow never reduces contrast: letters stay solid, glow sits behind.
 - Heading levels differ by size and weight; colour is never the only signal.
@@ -101,9 +103,9 @@ Desktop and mobile. Effects are cheap: shadows only, static ombre backgrounds. O
 Obsidian builds callout icons, code highlighting, canvas cards and error/success/warning text from eight colours
 (`--color-red` … `--color-pink`, plus `-rgb` forms). Their defaults are bright and cool, and on light pages four
 of them fall to 1.7–2.8:1. The theme sets all eight per palette: a hue and colour strength each, pulled toward the
-warm register, placed at 5:1 (light) or 6:1 (dark) on the palette's hardest surface. They stay quieter than body
+warm register, placed at 5.5:1 (light) or 6:1 (dark) on the palette's hardest surface. They stay quieter than body
 text and at least 0.05 apart in OKLab so a warning never looks like a tip. Code tokens map onto them in
-`src/css/10-base.css`.
+`src/css/10-base.css`; the quote callout, a fixed grey in Obsidian, uses muted text instead.
 
 ## 10. Build
 

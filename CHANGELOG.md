@@ -10,8 +10,12 @@ Every release of Enough Light, newest first. Each version has a GitHub release w
   highlighting, canvas cards and warning text) were its own bright defaults; on light palettes some were hard to
   see. Each palette now sets all eight in its own warmer register, always easy to read on the page, sidebar,
   callouts and code blocks, and still easy to tell apart.
-- **Smaller theme file:** 625 KB → 482 KB. The fonts are now variable fonts, so every weight in between is drawn
-  properly too. Nothing changes in how text looks today.
+- **Quote callouts** use the palette's muted text instead of Obsidian's light grey.
+- **Smaller theme file:** 625 KB → 482 KB. The fonts are now variable fonts, so every weight is drawn as set
+  instead of rounding to the nearest bundled one. Upright text looks the same. Where body text is semi-bold
+  (600, most warm palettes): *italics* now match it (they were drawn one step heavier, at 700), and
+  ***bold italic*** is a true bold (800). In font pairings B and C, semi-bold text and headings are now a true
+  600 (they were drawn at 700).
 - Docs for contributors (`docs/`), and this changelog.
 
 ## 0.0.19 (2026-12-05)

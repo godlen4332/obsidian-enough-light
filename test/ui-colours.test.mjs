@@ -5,11 +5,11 @@
 // surface it lands on, the eight stay apart, and the built CSS carries them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { PALETTES } from '../src/palettes.mjs';
 import { contrast, BAR } from '../src/contrast.mjs';
 import { oklch } from '../src/oklch.mjs';
-import { UI_HUES, UI_SURFACES, uiColours, rgbTriplet } from '../src/ui-colours.mjs';
+import { UI_HUES, UI_SURFACES, UI_TINTS, uiColours, rgbTriplet, over } from '../src/ui-colours.mjs';
 import { buildCss } from '../scripts/build.mjs';
 
 const css = buildCss({ fonts: false });
@@ -27,6 +27,17 @@ for (const p of PALETTES) {
       for (const s of UI_SURFACES) {
         const r = contrast(cols[k], p[s]);
         assert.ok(r >= BAR.text, `${k} ${cols[k]} on ${s} ${p[s]}: ${r.toFixed(2)}`);
+      }
+    }
+  });
+
+  test(`${p.name}: named colours read on Obsidian's tinted states (destructive button, hovered menu item)`, () => {
+    const cols = uiColours(p);
+    for (const [what, key, alpha] of UI_TINTS) {
+      const surface = over(key === 'red' ? cols.red : p[key], p.bg2, alpha);
+      for (const k of NAMES) {
+        const r = contrast(cols[k], surface);
+        assert.ok(r >= BAR.text, `${k} on ${what} ${surface}: ${r.toFixed(2)}`);
       }
     }
   });
@@ -66,11 +77,23 @@ test('rgbTriplet gives Obsidian\'s "r, g, b" form', () => {
 });
 
 test('every code-highlighting token reads a named colour or faint/muted text (which high-contrast mode raises), nothing else', () => {
-  const base = readFileSync(new URL('../src/css/10-base.css', import.meta.url), 'utf8');
+  // Every layer, every declaration: an override in another file or later in
+  // the same file must obey the rule too.
+  const dir = new URL('../src/css/', import.meta.url);
+  const all = readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(new URL(f, dir), 'utf8')).join('\n');
   const tokens = ['comment', 'function', 'important', 'keyword', 'operator', 'property', 'punctuation', 'string', 'tag', 'value'];
   for (const t of tokens) {
-    const m = base.match(new RegExp(`--code-${t}: ([^;]+);`));
-    assert.ok(m, `--code-${t} is set`);
-    assert.match(m[1], /^var\(--(color-(red|orange|yellow|green|cyan|blue|purple|pink)|text-faint|text-muted)\)$/, `--code-${t}: ${m[1]}`);
+    const decls = [...all.matchAll(new RegExp(`--code-${t}:\\s*([^;]+);`, 'g'))].map((m) => m[1]);
+    assert.ok(decls.length > 0, `--code-${t} is set`);
+    for (const d of decls) assert.match(d, /^var\(--(color-(red|orange|yellow|green|cyan|blue|purple|pink)|text-faint|text-muted)\)$/, `--code-${t}: ${d}`);
   }
+});
+
+test("quote callouts use muted text, not Obsidian's fixed grey", () => {
+  const base = readFileSync(new URL('../src/css/10-base.css', import.meta.url), 'utf8');
+  assert.match(base, /--callout-quote: var\(--el-muted\);/);
+});
+
+test('over() composites in sRGB', () => {
+  assert.equal(over('#ff0000', '#ffffff', 0.1), '#ffe6e6');
 });
