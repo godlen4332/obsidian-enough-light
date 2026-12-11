@@ -57,7 +57,8 @@ export function paletteVars(p) {
   lines.push(`  --el-on-accent: ${onAccent(p)};`);
   lines.push(`  --el-glow: ${p.glow};`);
   // Obsidian's eight named colours, placed for this palette (src/ui-colours.mjs).
-  // Callouts and canvas read the -rgb form, everything else the hex.
+  // Callouts, canvas and code read the hex (Obsidian 1.16). The -rgb form is kept for
+  // Obsidian's --background-modifier-error/success-rgb and for snippets using rgba(var(--color-red-rgb), …).
   for (const [k, v] of Object.entries(uiColours(p))) {
     lines.push(`  --color-${k}: ${v};`, `  --color-${k}-rgb: ${rgbTriplet(v)};`);
   }

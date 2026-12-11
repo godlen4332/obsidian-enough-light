@@ -6,12 +6,12 @@ import { buildCss } from '../scripts/build.mjs';
 // family → [weight, style] pairs that must render with a real face (not synthesised).
 export const REQUIRED_FACES = {
   // 600: body weight of the Espresso, Burgundy and Deep Butter palettes (Sean's eye tests, 2026-12-05).
-  'Atkinson Hyperlegible Next': [[400, 'normal'], [500, 'normal'], [525, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [600, 'italic'], [700, 'italic']],
+  'Atkinson Hyperlegible Next': [[400, 'normal'], [500, 'normal'], [525, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [600, 'italic'], [700, 'italic'], [800, 'italic']],
   // 800: bold over a 600 body (Obsidian makes bold = body weight + 200).
-  'Atkinson Hyperlegible Mono': [[400, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [700, 'italic']],
+  'Atkinson Hyperlegible Mono': [[400, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [700, 'italic'], [800, 'italic']],
   'Poppins': [[400, 'normal'], [700, 'normal'], [800, 'normal']],
   'Inter': [[400, 'normal'], [700, 'normal'], [800, 'normal']],
-  'JetBrains Mono': [[400, 'normal'], [700, 'normal'], [400, 'italic'], [700, 'italic']],
+  'JetBrains Mono': [[400, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [700, 'italic'], [800, 'italic']],
   'EL Mono C': [[400, 'normal'], [700, 'normal'], [400, 'italic'], [700, 'italic']],
 };
 

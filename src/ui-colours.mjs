@@ -52,5 +52,5 @@ export function uiContrast(p) {
   return Object.fromEntries(Object.entries(cols).map(([k, v]) => [k, Math.min(...UI_SURFACES.map((s) => contrast(v, p[s])))]));
 }
 
-/** "r, g, b", the form Obsidian's --color-*-rgb variables take (callouts and canvas read these). */
+/** "r, g, b", the form Obsidian's --color-*-rgb variables take (error/success backgrounds and snippets read these). */
 export const rgbTriplet = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');

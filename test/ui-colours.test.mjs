@@ -49,7 +49,7 @@ for (const p of PALETTES) {
     }
   });
 
-  test(`${p.name}: built CSS sets each colour and its rgb form (callouts and canvas read -rgb)`, () => {
+  test(`${p.name}: built CSS sets each colour and its rgb form (error/success backgrounds read -rgb)`, () => {
     const sel = `body.theme-${p.mode}.el-${p.mode}-${p.id}`;
     // Exact selector: "…el-light-honey" must not match "…el-light-honeyrust".
     const at = css.search(new RegExp(`${sel.replace(/\./g, '\\.')}\\s*\\{`));
@@ -65,12 +65,12 @@ test('rgbTriplet gives Obsidian\'s "r, g, b" form', () => {
   assert.equal(rgbTriplet('#af3d37'), '175, 61, 55');
 });
 
-test('every code-highlighting token reads a named colour or muted, nothing else', () => {
+test('every code-highlighting token reads a named colour or faint/muted text (which high-contrast mode raises), nothing else', () => {
   const base = readFileSync(new URL('../src/css/10-base.css', import.meta.url), 'utf8');
   const tokens = ['comment', 'function', 'important', 'keyword', 'operator', 'property', 'punctuation', 'string', 'tag', 'value'];
   for (const t of tokens) {
     const m = base.match(new RegExp(`--code-${t}: ([^;]+);`));
     assert.ok(m, `--code-${t} is set`);
-    assert.match(m[1], /^var\(--(color-(red|orange|yellow|green|cyan|blue|purple|pink)|el-muted)\)$/, `--code-${t}: ${m[1]}`);
+    assert.match(m[1], /^var\(--(color-(red|orange|yellow|green|cyan|blue|purple|pink)|text-faint|text-muted)\)$/, `--code-${t}: ${m[1]}`);
   }
 });

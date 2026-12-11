@@ -4,7 +4,7 @@
 # (the name the build reads). <weight> is one weight (static fonts) or a range
 # like 400-800 (variable fonts, cut to that weight range).
 # 0.0.20: variable fonts stay variable. One variable file is smaller than three or
-# four pinned weights (all faces: ~418 KB -> ~300 KB) and every weight in its range
+# four pinned weights (all faces: ~418 KB -> ~330 KB) and every weight in its range
 # is real, so a 500 or 525 body weight renders as asked, not snapped to 400/600.
 # Sources (TTF) go to fonts/src/ and are gitignored; woff2 + licences are committed.
 # Needs: curl, uv (uvx runs fonttools + brotli without installing them).
@@ -41,13 +41,14 @@ from_static() { # dir file family weight style
 
 rm -f "$OUT"/*.woff2
 
-# Weight ranges: 400 body up to 800 (bold over a 600 body; Obsidian bold = body + 200).
+# Weight ranges: 400 body up to 800 (bold over a 600 body; Obsidian bold = body + 200), italics included,
+# so bold italic is real at every body weight.
 variable_range atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext[wght].ttf'        'Atkinson Hyperlegible Next' normal '' 400 800
-variable_range atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext-Italic[wght].ttf' 'Atkinson Hyperlegible Next' italic '' 400 700
+variable_range atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext-Italic[wght].ttf' 'Atkinson Hyperlegible Next' italic '' 400 800
 variable_range atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono[wght].ttf'        'Atkinson Hyperlegible Mono' normal '' 400 800
-variable_range atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono-Italic[wght].ttf' 'Atkinson Hyperlegible Mono' italic '' 400 700
-variable_range jetbrainsmono 'JetBrainsMono[wght].ttf'        'JetBrains Mono' normal '' 400 700
-variable_range jetbrainsmono 'JetBrainsMono-Italic[wght].ttf' 'JetBrains Mono' italic '' 400 700
+variable_range atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono-Italic[wght].ttf' 'Atkinson Hyperlegible Mono' italic '' 400 800
+variable_range jetbrainsmono 'JetBrainsMono[wght].ttf'        'JetBrains Mono' normal '' 400 800
+variable_range jetbrainsmono 'JetBrainsMono-Italic[wght].ttf' 'JetBrains Mono' italic '' 400 800
 # Inter: pin the optical-size axis to its display end for headings.
 variable_range inter 'Inter[opsz,wght].ttf' 'Inter' normal 'opsz=28' 400 800
 

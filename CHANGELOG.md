@@ -10,7 +10,7 @@ Every release of Enough Light, newest first. Each version has a GitHub release w
   highlighting, canvas cards and warning text) were its own bright defaults; on light palettes some were hard to
   see. Each palette now sets all eight in its own warmer register, always easy to read on the page, sidebar,
   callouts and code blocks, and still easy to tell apart.
-- **Smaller theme file:** 625 KB → 469 KB. The fonts are now variable fonts, so every weight in between is drawn
+- **Smaller theme file:** 625 KB → 482 KB. The fonts are now variable fonts, so every weight in between is drawn
   properly too. Nothing changes in how text looks today.
 - Docs for contributors (`docs/`), and this changelog.
 

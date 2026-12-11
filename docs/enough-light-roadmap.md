@@ -11,7 +11,7 @@ Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-deve
 | 0.0.17 | Eye-test palettes become the defaults (Honey Rust, Espresso; font pairing D). Added Deep Butter, Cream Porcelain, Burgundy, Hearth, Oxblood. Ember fixed. Warm palettes listed first |
 | 0.0.18 | Dark palettes no longer look alike: each has its own text colour and page shade |
 | 0.0.19 | Text-colour menus, *Stronger text*, switches to turn off text glow and raised letters |
-| 0.0.20 | Obsidian's eight named colours set per palette (callouts, code, canvas readable everywhere); variable fonts (625 → 469 KB); contributor docs and changelog (#1) |
+| 0.0.20 | Obsidian's eight named colours set per palette (callouts, code, canvas readable everywhere); variable fonts (625 → 482 KB); contributor docs and changelog (#1) |
 
 ## Next
 
