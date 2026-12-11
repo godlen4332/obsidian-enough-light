@@ -1,5 +1,7 @@
 # Enough Light Implementation Plan
 
+> **Status: done (shipped as 0.01).** Kept for history; some defaults below have since changed. What's next: `enough-light-roadmap.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build the Enough Light Obsidian theme described in the design: six palettes, optional glow/ombre, per-heading controls in Style Settings, four bundled font pairings, and an automated legibility test.

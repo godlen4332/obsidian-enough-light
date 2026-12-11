@@ -1,8 +1,8 @@
 # Enough Light — status / resume point
 
-**Updated:** 2026-12-08 · **Version:** 0.0.19 (`master` 4d520cb, released, CI 63/63 green) · no open issues or PRs
+**Updated:** 2026-12-11 · **Version:** 0.0.19 (`master` 4d520cb, released, CI 63/63 green) · no open issues or PRs
 
-> **Resuming from another tool?** Read the newest dated sections at the bottom first (0.0.17–0.0.19, then "Open").
+> **Resuming from another tool?** Read the newest dated sections at the bottom first (0.0.17–0.0.19, then "Open"). Roadmap: `enough-light-roadmap.md`.
 > Sean's colour rules and test history live in the vault note `projects/Project Enough Light - colour preferences.md`.
 
 ## Where things are
