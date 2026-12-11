@@ -3,10 +3,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCss } from '../scripts/build.mjs';
 
-// family → [weight, style] pairs that must be embedded.
+// family → [weight, style] pairs that must render with a real face (not synthesised).
 export const REQUIRED_FACES = {
   // 600: body weight of the Espresso, Burgundy and Deep Butter palettes (Sean's eye tests, 2026-12-05).
-  'Atkinson Hyperlegible Next': [[400, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [700, 'italic']],
+  'Atkinson Hyperlegible Next': [[400, 'normal'], [500, 'normal'], [525, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [600, 'italic'], [700, 'italic']],
   // 800: bold over a 600 body (Obsidian makes bold = body weight + 200).
   'Atkinson Hyperlegible Mono': [[400, 'normal'], [600, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [700, 'italic']],
   'Poppins': [[400, 'normal'], [700, 'normal'], [800, 'normal']],
@@ -15,24 +15,40 @@ export const REQUIRED_FACES = {
   'EL Mono C': [[400, 'normal'], [700, 'normal'], [400, 'italic'], [700, 'italic']],
 };
 
-const css = buildCss({ fonts: true });
+// 0.0.20: Atkinson, Inter and JetBrains are variable (one face covers a weight
+// range); Poppins and EL Mono C stay static.
+export const VARIABLE = ['Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Mono', 'Inter', 'JetBrains Mono'];
 
-for (const [family, faces] of Object.entries(REQUIRED_FACES)) {
-  test(`${family}: every required face is embedded`, () => {
-    for (const [w, s] of faces) {
-      const re = new RegExp(`@font-face \\{ font-family: "${family}"; font-weight: ${w}; font-style: ${s};[^}]*base64,`);
-      assert.match(css, re, `${family} ${w} ${s}`);
+const css = buildCss({ fonts: true });
+const faces = [...css.matchAll(/@font-face \{ font-family: "([^"]+)"; font-weight: (\d+)(?: (\d+))?; font-style: (\w+);[^}]*base64,/g)]
+  .map(([, family, lo, hi, style]) => ({ family, lo: +lo, hi: +(hi ?? lo), style }));
+
+for (const [family, req] of Object.entries(REQUIRED_FACES)) {
+  test(`${family}: every required weight has a real face`, () => {
+    for (const [w, s] of req) {
+      assert.ok(faces.some((f) => f.family === family && f.style === s && f.lo <= w && w <= f.hi), `${family} ${w} ${s}`);
     }
   });
 }
 
-test('no unexpected faces (keeps the file small)', () => {
-  const n = [...css.matchAll(/@font-face/g)].length;
-  assert.equal(n, Object.values(REQUIRED_FACES).flat().length);
+test('variable families ship one face per style; static ones one per weight', () => {
+  for (const f of faces) assert.equal(VARIABLE.includes(f.family), f.lo < f.hi, `${f.family} ${f.lo}-${f.hi}`);
+  for (const fam of VARIABLE) {
+    for (const s of ['normal', 'italic']) {
+      assert.ok(faces.filter((f) => f.family === fam && f.style === s).length <= 1, `${fam} ${s}`);
+    }
+  }
 });
 
-test('built theme.css stays within the size budget (≤ 1.4 MB)', () => {
-  assert.ok(css.length <= 1.4 * 1024 * 1024, `${(css.length / 1024).toFixed(0)} KB`);
+test('no unexpected faces (keeps the file small)', () => {
+  const n = [...css.matchAll(/@font-face/g)].length;
+  assert.equal(n, faces.length, 'every @font-face parsed');
+  assert.equal(n, 14, '4 variable families (7 faces) + Poppins 3 + EL Mono C 4 (see fetch-fonts.sh)');
+});
+
+// 0.0.20: variable fonts took theme.css from ~625 KB to under 500 KB. Keep it there.
+test('built theme.css stays within the size budget (≤ 500 KB)', () => {
+  assert.ok(css.length <= 500 * 1024, `${(css.length / 1024).toFixed(0)} KB`);
 });
 
 test('no embedded family uses a Reserved Font Name (IBM Plex Mono reserves "Plex")', () => {

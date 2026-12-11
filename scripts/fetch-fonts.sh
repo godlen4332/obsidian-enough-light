@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Downloads the four pairings' fonts (all SIL OFL) from github.com/google/fonts,
-# pins variable fonts to static weights, subsets to Latin, and writes woff2 to
-# fonts/woff2/<Family>__<weight>__<style>.woff2 (the name the build reads).
+# subsets to Latin, and writes woff2 to fonts/woff2/<Family>__<weight>__<style>.woff2
+# (the name the build reads). <weight> is one weight (static fonts) or a range
+# like 400-800 (variable fonts, cut to that weight range).
+# 0.0.20: variable fonts stay variable. One variable file is smaller than three or
+# four pinned weights (all faces: ~418 KB -> ~300 KB) and every weight in its range
+# is real, so a 500 or 525 body weight renders as asked, not snapped to 400/600.
 # Sources (TTF) go to fonts/src/ and are gitignored; woff2 + licences are committed.
 # Needs: curl, uv (uvx runs fonttools + brotli without installing them).
 set -euo pipefail
@@ -24,14 +28,12 @@ emit() { # ttf family weight style
   $FT pyftsubset "$1" --unicodes="$UNICODES" --flavor=woff2 --layout-features='*' --name-IDs='*' \
     --output-file="$OUT/$2__$3__$4.woff2"
 }
-from_variable() { # dir file family style axes-extra weights...
-  local dir=$1 file=$2 fam=$3 style=$4 extra=$5; shift 5
+variable_range() { # dir file family style axes-extra min max
+  local dir=$1 file=$2 fam=$3 style=$4 extra=$5 lo=$6 hi=$7
   fetch "$dir" "$file"
-  for w in "$@"; do
-    local tmp="$SRC/$dir/${fam// /_}-$w-$style.ttf"
-    $FT fonttools varLib.instancer -q "$SRC/$dir/$file" wght=$w $extra -o "$tmp"
-    emit "$tmp" "$fam" "$w" "$style"
-  done
+  local tmp="$SRC/$dir/${fam// /_}-$lo-$hi-$style.ttf"
+  $FT fonttools varLib.instancer -q "$SRC/$dir/$file" wght=$lo:$hi $extra -o "$tmp"
+  emit "$tmp" "$fam" "$lo-$hi" "$style"
 }
 from_static() { # dir file family weight style
   fetch "$1" "$2"; emit "$SRC/$1/$2" "$3" "$4" "$5"
@@ -39,14 +41,15 @@ from_static() { # dir file family weight style
 
 rm -f "$OUT"/*.woff2
 
-from_variable atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext[wght].ttf'        'Atkinson Hyperlegible Next' normal '' 400 600 700 800
-from_variable atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext-Italic[wght].ttf' 'Atkinson Hyperlegible Next' italic '' 400 700
-from_variable atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono[wght].ttf'        'Atkinson Hyperlegible Mono' normal '' 400 600 700 800
-from_variable atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono-Italic[wght].ttf' 'Atkinson Hyperlegible Mono' italic '' 400 700
-from_variable jetbrainsmono 'JetBrainsMono[wght].ttf'        'JetBrains Mono' normal '' 400 700
-from_variable jetbrainsmono 'JetBrainsMono-Italic[wght].ttf' 'JetBrains Mono' italic '' 400 700
+# Weight ranges: 400 body up to 800 (bold over a 600 body; Obsidian bold = body + 200).
+variable_range atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext[wght].ttf'        'Atkinson Hyperlegible Next' normal '' 400 800
+variable_range atkinsonhyperlegiblenext 'AtkinsonHyperlegibleNext-Italic[wght].ttf' 'Atkinson Hyperlegible Next' italic '' 400 700
+variable_range atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono[wght].ttf'        'Atkinson Hyperlegible Mono' normal '' 400 800
+variable_range atkinsonhyperlegiblemono 'AtkinsonHyperlegibleMono-Italic[wght].ttf' 'Atkinson Hyperlegible Mono' italic '' 400 700
+variable_range jetbrainsmono 'JetBrainsMono[wght].ttf'        'JetBrains Mono' normal '' 400 700
+variable_range jetbrainsmono 'JetBrainsMono-Italic[wght].ttf' 'JetBrains Mono' italic '' 400 700
 # Inter: pin the optical-size axis to its display end for headings.
-from_variable inter 'Inter[opsz,wght].ttf' 'Inter' normal 'opsz=28' 400 700 800
+variable_range inter 'Inter[opsz,wght].ttf' 'Inter' normal 'opsz=28' 400 800
 
 from_static poppins 'Poppins-Regular.ttf'   'Poppins' 400 normal
 from_static poppins 'Poppins-Bold.ttf'      'Poppins' 700 normal
