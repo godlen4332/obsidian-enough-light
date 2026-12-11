@@ -4,7 +4,7 @@
 # (the name the build reads). <weight> is one weight (static fonts) or a range
 # like 400-800 (variable fonts, cut to that weight range).
 # 0.0.20: variable fonts stay variable. One variable file is smaller than three or
-# four pinned weights (all faces: ~418 KB -> ~330 KB) and every weight in its range
+# four pinned weights (all faces: ~418 KB -> ~300 KB) and every weight in its range
 # is real, so a 500 or 525 body weight renders as asked, not snapped to 400/600.
 # Sources (TTF) go to fonts/src/ and are gitignored; woff2 + licences are committed.
 # Needs: curl, uv (uvx runs fonttools + brotli without installing them).

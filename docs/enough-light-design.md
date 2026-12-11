@@ -64,7 +64,7 @@ WCAG contrast against the real background (for ombre: the worst point of both gr
 - Headings, links, tags, muted text, placeholders **≥ 4.5:1**; headings aim for ≥ 5.5:1.
 - Named colours (callout icons, code highlighting) **≥ 4.5:1** on page, sidebar, callout and code backgrounds and on
   Obsidian's tinted states (destructive button, hovered menu item) (§9). Not held: code tokens inside a text
-  selection, a temporary state.
+  selection, and red text on a phone's brief tap highlight (temporary states).
 - UI marks (cursor, checkbox, focus ring) **≥ 3:1**.
 - Glow never reduces contrast: letters stay solid, glow sits behind.
 - Heading levels differ by size and weight; colour is never the only signal.

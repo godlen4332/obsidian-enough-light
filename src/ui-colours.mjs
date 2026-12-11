@@ -32,7 +32,8 @@ export const UI_HUES = {
 // "Delete" on those tints fell to ~4.4:1 (review, 0.0.20).
 export const UI_TARGET = { light: 5.5, dark: 6 };
 
-// Tinted states Obsidian lays over the sidebar colour: [what, colour key or
+// Tinted states Obsidian lays over the sidebar colour (settings rows, menus)
+// or the page (modals, phone settings): [what, colour key or
 // 'red', alpha]. Tests hold every named colour to 4.5:1 on these too.
 export const UI_TINTS = [
   ['destructive button (10% red)', 'red', 0.10],

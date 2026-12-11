@@ -33,11 +33,14 @@ for (const p of PALETTES) {
 
   test(`${p.name}: named colours read on Obsidian's tinted states (destructive button, hovered menu item)`, () => {
     const cols = uiColours(p);
+    // Over the sidebar colour (settings rows, menus) and the page (modals, phone settings).
     for (const [what, key, alpha] of UI_TINTS) {
-      const surface = over(key === 'red' ? cols.red : p[key], p.bg2, alpha);
-      for (const k of NAMES) {
-        const r = contrast(cols[k], surface);
-        assert.ok(r >= BAR.text, `${k} on ${what} ${surface}: ${r.toFixed(2)}`);
+      for (const under of ['bg', 'bg2']) {
+        const surface = over(key === 'red' ? cols.red : p[key], p[under], alpha);
+        for (const k of NAMES) {
+          const r = contrast(cols[k], surface);
+          assert.ok(r >= BAR.text, `${k} on ${what} over ${under} ${surface}: ${r.toFixed(2)}`);
+        }
       }
     }
   });
@@ -91,7 +94,7 @@ test('every code-highlighting token reads a named colour or faint/muted text (wh
 
 test("quote callouts use muted text, not Obsidian's fixed grey", () => {
   const base = readFileSync(new URL('../src/css/10-base.css', import.meta.url), 'utf8');
-  assert.match(base, /--callout-quote: var\(--el-muted\);/);
+  assert.match(base, /--callout-quote: var\(--text-muted\);/); // high-contrast mode raises --text-muted
 });
 
 test('over() composites in sRGB', () => {
