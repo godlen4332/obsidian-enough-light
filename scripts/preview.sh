@@ -18,8 +18,8 @@ page palettes "$(f light el-light-honey Honey)" "$(f light el-light-slate Slate)
               "$(f dark el-dark-arcane Arcane)" "$(f dark el-dark-deepsea,el-ombre-page,el-ombre-headings 'Deep Sea + ombre')" "$(f dark el-dark-ember Ember)"
 page variants "$(f dark el-dark-arcane,el-glow-off 'Arcane, glow off')" "$(f dark el-dark-ember,el-fonts-b 'Ember, fonts B')" \
               "$(f light el-light-honey,is-phone,is-mobile 'Honey phone' 390)" "$(f dark el-dark-arcane,el-fonts-d,is-phone,is-mobile 'Arcane phone, fonts D' 390)"
-# Sean's eye-test palettes (2026-12-05), with Atkinson Hyperlegible Next body text (fonts D), the font he rated them in.
-page sean "$(f light el-light-honeyrust 'Honey Rust (default)')" "$(f light el-light-deepbutter 'Deep Butter')" "$(f light el-light-creamporcelain 'Cream Porcelain')" \
+# The eye-test palettes (2026-12-05), with Atkinson Hyperlegible Next body text (fonts D), the font they were rated in.
+page picks "$(f light el-light-honeyrust 'Honey Rust (default)')" "$(f light el-light-deepbutter 'Deep Butter')" "$(f light el-light-creamporcelain 'Cream Porcelain')" \
           "$(f dark el-dark-espresso 'Espresso (default)')" "$(f dark el-dark-burgundy Burgundy)" "$(f dark el-dark-hearth Hearth)" \
           "$(f dark el-dark-oxblood Oxblood)" "$(f dark el-dark-ember Ember)" "$(f dark el-dark-espresso,is-phone,is-mobile 'Espresso phone' 390)" \
           "$(f dark el-dark-espresso,el-dtext-amber,el-text-strong 'Espresso, amber, stronger')" "$(f light el-light-honeyrust,el-ltext-wine,el-text-glow-off 'Honey Rust, wine, no glow')"
@@ -34,7 +34,12 @@ CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
   --force-device-scale-factor=1 --virtual-time-budget=4000 --screenshot="$PWD/cover.png" "file://$PWD/preview/cover.html" 2>/dev/null
 # Obsidian's directory wants 512x288 (larger than 1000x500 is flagged).
 sips -z 288 512 cover.png >/dev/null
-for n in palettes variants sean; do
+# Callouts, code highlighting and the eight named colours (0.0.20), one panel per palette.
+u(){ echo "<iframe style=\"width:520px;height:640px;border:0\" src=\"ui.html?mode=$1&cls=$2&label=$3\"></iframe>"; }
+{ echo '<!doctype html><style>body{margin:0;background:#888;display:grid;grid-template-columns:repeat(4,520px);gap:6px;padding:6px}</style>'
+  node --input-type=module -e 'import { PALETTES } from "./src/palettes.mjs"; for (const p of PALETTES) console.log(p.mode, `el-${p.mode}-${p.id}`, encodeURIComponent(p.name));' |
+    while read -r mode cls name; do u "$mode" "$cls" "$name"; done; } > preview/colours.html
+for n in palettes variants picks colours; do
   "$CH" --headless=new --disable-gpu --allow-file-access-from-files --hide-scrollbars --window-size=2418,6100 \
     --virtual-time-budget=4000 --screenshot="$PWD/preview/out/$n.png" "file://$PWD/preview/$n.html" 2>/dev/null
 done

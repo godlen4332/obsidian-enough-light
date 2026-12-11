@@ -46,6 +46,9 @@ export function failures(p) {
   }
   check('text/calloutBg', p.text, p.calloutBg, BAR.body);
   check('text/codeBg', p.text, p.codeBg, BAR.body);
+  // Muted is code comments and punctuation (0.0.20) and callout hints.
+  check('muted/codeBg', p.muted, p.codeBg, BAR.text);
+  check('muted/calloutBg', p.muted, p.calloutBg, BAR.text);
   check('text/selection', p.text, p.selection, BAR.text);
   check('onAccent/accent', onAccent(p), p.accent, BAR.text);
   check('tagFg/tagBg', p.tagFg, p.tagBg, BAR.text);

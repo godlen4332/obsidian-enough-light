@@ -9,6 +9,7 @@ import { PALETTES } from '../src/palettes.mjs';
 import { onAccent } from '../src/contrast.mjs';
 import { SETTINGS, aboutItem } from '../src/settings.mjs';
 import { textVariants } from '../src/text-colours.mjs';
+import { uiColours, rgbTriplet } from '../src/ui-colours.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -55,6 +56,11 @@ export function paletteVars(p) {
     .map(([k, v]) => `  --el-${kebab(k)}: ${v};`);
   lines.push(`  --el-on-accent: ${onAccent(p)};`);
   lines.push(`  --el-glow: ${p.glow};`);
+  // Obsidian's eight named colours, placed for this palette (src/ui-colours.mjs).
+  // Callouts and canvas read the -rgb form, everything else the hex.
+  for (const [k, v] of Object.entries(uiColours(p))) {
+    lines.push(`  --color-${k}: ${v};`, `  --color-${k}-rgb: ${rgbTriplet(v)};`);
+  }
   const { raise, glow } = textShadows(p);
   if (raise) lines.push(`  --el-raise-p: ${raise};`);
   if (glow) lines.push(`  --el-text-glow-p: ${glow};`);
@@ -126,7 +132,9 @@ export function fontFaceCss() {
     .filter((f) => f.endsWith('.woff2'))
     .sort()
     .map((f) => {
-      const [family, weight, style] = f.replace(/\.woff2$/, '').split('__');
+      // weight is "600" (static) or "400-800" (variable): CSS wants "400 800" for a range.
+      const [family, w, style] = f.replace(/\.woff2$/, '').split('__');
+      const weight = w.replace('-', ' ');
       const b64 = readFileSync(join(dir, f)).toString('base64');
       return `@font-face { font-family: "${family}"; font-weight: ${weight}; font-style: ${style}; font-display: swap; src: url(data:font/woff2;base64,${b64}) format("woff2"); }`;
     })

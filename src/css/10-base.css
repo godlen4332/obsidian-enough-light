@@ -57,6 +57,20 @@ body.theme-dark {
 
   --code-background: var(--el-code-bg);
   --code-normal: var(--el-text);
+  /* Code highlighting (0.0.20): every token colour is one of the palette's
+     eight named colours (5:1 light, 6:1 dark on the code block) or muted, so
+     no snippet or Obsidian default can slip in an unreadable one. Same token
+     → colour mapping as Obsidian's own, so code reads the way users expect. */
+  --code-comment: var(--el-muted);
+  --code-punctuation: var(--el-muted);
+  --code-function: var(--color-yellow);
+  --code-important: var(--color-orange);
+  --code-keyword: var(--color-pink);
+  --code-operator: var(--color-red);
+  --code-property: var(--color-cyan);
+  --code-string: var(--color-green);
+  --code-tag: var(--color-red);
+  --code-value: var(--color-purple);
   --blockquote-border-color: var(--el-accent-live);
   --hr-color: var(--el-border);
   --table-border-color: var(--el-border);
