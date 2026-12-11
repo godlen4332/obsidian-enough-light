@@ -1,30 +1,35 @@
 # Enough Light — roadmap
 
-**Updated:** 2026-12-11 · **Current release:** 0.0.19 · Colour rules and test history: the vault note
-`projects/Project Enough Light - colour preferences.md`. Progress log: `enough-light-status.md`.
+**Updated:** 2026-12-11 · **Current release:** 0.0.20 · Each open item is a GitHub issue (label `roadmap`).
+Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-development.md`.
 
 ## Done
+
 | Release | What |
 |---|---|
-| 0.01–0.0.16 | Theme built (`enough-light-plan.md`), palettes spread out, listed in Obsidian's community themes, README and iPhone fixes |
-| 0.0.17 | Sean's eye-test palettes become the defaults (Honey Rust, Espresso; font pairing D). Added Deep Butter, Cream Porcelain, Burgundy, Hearth, Oxblood. Ember fixed. Sean's palettes listed first, cool ones last |
+| 0.01–0.0.16 | Theme built; palettes spread out; listed in Obsidian's community themes; README and iPhone fixes |
+| 0.0.17 | Eye-test palettes become the defaults (Honey Rust, Espresso; font pairing D). Added Deep Butter, Cream Porcelain, Burgundy, Hearth, Oxblood. Ember fixed. Warm palettes listed first |
 | 0.0.18 | Dark palettes no longer look alike: each has its own text colour and page shade |
-| 0.0.19 | Text colour menus (dark: rose coral, coral, peach, amber, gold; light: rust, red-brown, wine, amber gold), *Stronger text*, switches to turn off text glow and raised letters |
+| 0.0.19 | Text-colour menus, *Stronger text*, switches to turn off text glow and raised letters |
+| 0.0.20 | Obsidian's eight named colours set per palette (callouts, code, canvas readable everywhere); variable fonts (625 → 469 KB); contributor docs and changelog (#1) |
 
-## Next (not started; pick up only when Sean asks)
-Ordered by value. Each is a test first; a theme change follows only if the test finds something.
+## Next
 
-1. **Live in it.** Use the default palettes in real notes for 2–3 days, day and night; note eye strain, not first impressions.
-2. **iPhone.** Is weight 600 too heavy at phone sizes? Does glow blur on Retina? Check in bright light. Also confirm
-   the phone sidebar text reads well (the phone-width preview shows pale sidebar text; probably the preview tool).
-3. **Long reading.** A 10-minute read, then judge fatigue.
-4. **Everything besides body text:** links, bold, italic, callouts, code, tags, highlights, tables, toolbar, sidebar, file list.
-5. **In-between weight:** 500 vs 600 (needs a variable font or static 500 faces; only 400/600/700 are bundled).
-6. **Glow vs no glow** on the same pair after 10 minutes of reading (the 0.0.19 switch makes this a one-click test).
-7. **Night mode:** dark palettes at low screen brightness; coral may glare.
-8. **Colour-vision check** on heading families (simulate deuteranopia) so heading levels still read apart.
+Ordered by value. Most are checks by eye first; a theme change follows only if the check finds something.
 
-## Housekeeping
-- Remote branch `eye-test-palettes` is merged into `master`; delete when convenient.
-- Upstream: Note Toolbar bug chrisgurney/obsidian-note-toolbar#695 (backlinks above the note body). When fixed,
-  delete the vault snippet `note-toolbar-backlinks-fix.css`. Not a theme change.
+1. **Live in it** for 2–3 days, day and night (#2).
+2. **iPhone**: weight, glow on Retina, sidebar text, 0.0.20 colours (#3).
+3. **Long reading**: 10 minutes, then judge fatigue (#4).
+4. **Everything besides body text**: links, tags, tables, toolbar, sidebar, file list; callouts and code in real notes (#5).
+5. **In-between body weight**: 500 / 525 vs 600, now possible with variable fonts (#6).
+6. **Glow vs no glow** after 10 minutes (#7).
+7. **Night**: dark palettes at low brightness (#8).
+8. **Colour-vision check** on heading families and named colours (#9).
+9. **PDF export**: glow, raised letters and paper colour in print (#10).
+
+Also open: possible empty per-heading font bug (#11); ideas backlog (#12).
+
+## Outside the theme
+
+- Note Toolbar places its bar between the note title and body in a way that pushes the body below in-document
+  backlinks (upstream: chrisgurney/obsidian-note-toolbar#695). Worked around with a vault snippet, not in the theme.

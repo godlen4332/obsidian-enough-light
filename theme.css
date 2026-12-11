@@ -1,4 +1,4 @@
-/* Enough Light 0.0.19 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
+/* Enough Light 0.0.20 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
 
 /* Bundled fonts, embedded below under the SIL Open Font License 1.1 (https://openfontlicense.org).
    Full licence texts: https://github.com/godlen4332/obsidian-enough-light/tree/master/fonts/licenses
@@ -17,7 +17,7 @@ settings:
   - id: el-about
     type: info-text
     markdown: true
-    description: 'Enough Light 0.0.19 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
+    description: 'Enough Light 0.0.20 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
   - id: el-palettes
     title: Palettes
     type: heading
@@ -1876,7 +1876,7 @@ body.el-accent-obsidian.theme-dark {
 /* ==========================================================================
    20 · Typography — font pairings (design §6). Pairing D is the default
    (Sean rated every colour in it, 2026-12-05) and needs no class, so the theme reads correctly without Style Settings.
-   Obsidian's own Appearance font fields still win if Sean fills them in.
+   Obsidian's own Appearance font fields still win if you fill them in.
    ========================================================================== */
 body,
 body.el-fonts-d {

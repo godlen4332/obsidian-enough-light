@@ -1,4 +1,4 @@
-// Build output contract (plan Task 2 + Review Focus 1–5).
+// Build output contract (design §4, §5, §10).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -18,13 +18,13 @@ test('palette pickers list every palette, per mode', () => {
   for (const p of PALETTES) assert.match(settings, new RegExp(`value: el-${p.mode}-${p.id}\\b`), p.id);
 });
 
-test('defaults need no class: plain .theme-light is Honey Rust, plain .theme-dark is Espresso (Review Focus 4)', () => {
+test('defaults need no class: plain .theme-light is Honey Rust, plain .theme-dark is Espresso', () => {
   const block = (sel) => css.match(new RegExp(`${sel.replace(/\./g, '\\.')}[,\\s][^{]*\\{([^}]*)\\}`))?.[1] ?? '';
   assert.match(block('body.theme-light'), /--el-bg: #faf6ec;/);
   assert.match(block('body.theme-dark'), /--el-bg: #1e130a;/);
 });
 
-test('palette selectors are scoped to their mode (Review Focus 2)', () => {
+test('palette selectors are scoped to their mode', () => {
   for (const m of css.matchAll(/([^{}\n]*\.el-(light|dark)-[a-z]+[^{}\n]*)\{/g)) {
     for (const sel of m[1].split(',')) {
       // The settings chip outline marks the live palette in BOTH modes (you can
@@ -36,7 +36,7 @@ test('palette selectors are scoped to their mode (Review Focus 2)', () => {
   }
 });
 
-test('ombre rules only apply in dark mode (Review Focus 3)', () => {
+test('ombre rules only apply in dark mode', () => {
   for (const m of css.matchAll(/([^{}]*\.el-ombre-[a-z]+[^{}]*)\{/g)) {
     for (const sel of m[1].split(',').filter(s => s.includes('el-ombre'))) {
       assert.ok(sel.includes('.theme-dark'), `ombre outside dark: ${sel.trim()}`);
@@ -44,13 +44,13 @@ test('ombre rules only apply in dark mode (Review Focus 3)', () => {
   }
 });
 
-test('heading colour falls back to the palette when the custom value is cleared (Review Focus 1)', () => {
+test('heading colour falls back to the palette when the custom value is cleared', () => {
   for (let n = 1; n <= 6; n++) {
     assert.match(css, new RegExp(`--h${n}-color: var\\(--el-h${n}-custom, var\\(--el-h${n}\\)\\);`));
   }
 });
 
-test('no colour literals in CSS layers — palettes.mjs is the only source (Review Focus 5)', () => {
+test('no colour literals in CSS layers — palettes.mjs is the only source', () => {
   for (const f of readdirSync('src/css')) {
     const src = readFileSync(`src/css/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     // hsl(var(--accent-h), …) is Obsidian's own accent, not a literal.

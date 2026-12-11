@@ -1,7 +1,7 @@
 /* ==========================================================================
    20 · Typography — font pairings (design §6). Pairing D is the default
    (Sean rated every colour in it, 2026-12-05) and needs no class, so the theme reads correctly without Style Settings.
-   Obsidian's own Appearance font fields still win if Sean fills them in.
+   Obsidian's own Appearance font fields still win if you fill them in.
    ========================================================================== */
 body,
 body.el-fonts-d {

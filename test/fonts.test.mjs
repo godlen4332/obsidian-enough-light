@@ -1,4 +1,4 @@
-// Bundled fonts contract (design §6, §11; plan Task 3).
+// Bundled fonts contract (design §6).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCss } from '../scripts/build.mjs';

@@ -68,6 +68,12 @@ Honey Rust and Espresso.
 - **Other devices:** with Obsidian Sync, turn on *Installed themes and
   snippets* and *Appearance settings* on each one.
 
+## Changes and plans
+
+[CHANGELOG.md](CHANGELOG.md) lists every release. What's next is in
+[the roadmap](docs/enough-light-roadmap.md) and the
+[issues](https://github.com/godlen4332/obsidian-enough-light/issues).
+
 ## Licence
 
 MIT. The bundled fonts are under the SIL Open Font License 1.1.
