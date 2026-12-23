@@ -167,6 +167,46 @@ export const SETTINGS = {
       step: 20,
       format: 'px',
     },
+    // Small screen (Sean, 2026-12-23, iPhone outer screen): phones narrower
+    // than 500px get a compact note: smaller text, title and properties.
+    {
+      id: 'el-small-info',
+      type: 'info-text',
+      description: 'Small screen: a phone screen narrower than 500px, such as the outer screen of a folding phone.',
+    },
+    {
+      id: 'el-small-off',
+      title: 'Turn off the small-screen layout',
+      type: 'class-toggle',
+      default: false,
+    },
+    {
+      id: 'el-small-text',
+      title: 'Small screen: text size',
+      description: 'Share of your normal text size. 1 = the same.',
+      type: 'variable-number-slider',
+      default: 0.85,
+      min: 0.7,
+      max: 1,
+      step: 0.05,
+    },
+    {
+      id: 'el-small-title',
+      title: 'Small screen: note title size',
+      description: 'Share of the normal title size.',
+      type: 'variable-number-slider',
+      default: 0.7,
+      min: 0.5,
+      max: 1,
+      step: 0.05,
+    },
+    {
+      id: 'el-small-show-empty',
+      title: 'Small screen: show empty properties',
+      description: 'Off: empty properties are hidden to save space. Edit them on the big screen, or turn this on.',
+      type: 'class-toggle',
+      default: false,
+    },
 
     { id: 'el-effects', title: 'Effects', type: 'heading', level: 1, collapsed: false },
     { id: 'el-glow', title: 'Heading glow', type: 'class-toggle', default: true },

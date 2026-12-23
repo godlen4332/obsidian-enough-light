@@ -2,6 +2,17 @@
 
 Every release of Enough Light, newest first. Each version has a GitHub release with `theme.css` and `manifest.json`.
 
+## 0.0.21 (2026-12-23)
+
+**A compact layout for small phone screens**
+
+- **Phone screens narrower than 500px** (such as the outer screen of a folding phone) get a compact note: text at
+  85% of your size, a smaller note title that fits on one line, and a tighter Properties block with shorter rows,
+  smaller type and a narrower label column, so values stop wrapping. Wider screens are unchanged.
+- **Empty properties are hidden** on the small screen. The property you are typing in stays visible.
+- **Settings → Style Settings → Enough Light → Layout:** text size, title size, show empty properties, or turn the
+  small-screen layout off.
+
 ## 0.0.20 (2026-12-11)
 
 **Colours that read everywhere, and a lighter file**

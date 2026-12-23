@@ -4,3 +4,46 @@
    ========================================================================== */
 body.is-phone { --el-hscale: 0.85; }
 body.is-phone .callout[data-callout="note-toolbar"] { --cg-nt-item-font-size: 1em; }
+
+/* --------------------------------------------------------------------------
+   Small screen — a phone narrower than 500px (the outer screen of a folding
+   iPhone; Sean, 2026-12-23: text too big, properties ate the screen). The
+   big screen and ordinary phone layouts are untouched. Style Settings:
+   el-small-off, el-small-text, el-small-title, el-small-show-empty.
+   -------------------------------------------------------------------------- */
+@media (max-width: 499.98px) {
+  /* Text: Obsidian sizes phone notes from --font-preferred-size, which is
+     your text size × the iPhone's text-size setting. Scale that, so editor,
+     reading view and menus shrink together and keep your proportions. */
+  body.is-phone:not(.el-small-off) {
+    --preferred-text-scale: calc(env(preferred-text-scale, 1) * var(--el-small-text, 0.85));
+    --el-hscale: 0.75;
+    --inline-title-size: calc(var(--h1-size) * var(--el-small-title, 0.7) / 0.75);
+    --file-margins-x: var(--size-4-3);
+  }
+
+  /* Properties: shorter rows, smaller type, a narrower label column so values
+     stop wrapping into a sliver. */
+  body.is-phone:not(.el-small-off) .metadata-container {
+    --metadata-input-height: calc(var(--font-preferred-size) * 1.45);
+    --metadata-label-font-size: var(--font-ui-smaller);
+    --metadata-input-font-size: var(--font-ui-small);
+    --metadata-label-width: 5.5em;
+    --metadata-padding: 0;
+    margin-block-end: var(--size-4-2);
+  }
+  body.is-phone:not(.el-small-off) .metadata-properties-heading {
+    font-size: var(--font-ui-small);
+    margin-bottom: var(--size-4-1);
+  }
+
+  /* Empty properties hidden (an empty text, list or number field). One that
+     is being edited stays, so a newly added property can still be filled. */
+  body.is-phone:not(.el-small-off):not(.el-small-show-empty) .metadata-property:not(:focus-within):is(
+    :has(.metadata-input-longtext:empty),
+    :has(.multi-select-container):not(:has(.multi-select-pill)),
+    :has(input.metadata-input-number:placeholder-shown)
+  ) {
+    display: none;
+  }
+}
