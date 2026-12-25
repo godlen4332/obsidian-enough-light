@@ -23,6 +23,13 @@ test('Style Settings page cannot scroll sideways on phones (0.0.24)', () => {
   assert.match(css, /\.is-phone \.modal\.mod-settings \.vertical-tab-content:has\(\.style-settings-container\) \{\s*overflow-x: hidden;/);
 });
 
+test('a cleared heading font falls back to the pairing font (#11)', () => {
+  for (let n = 1; n <= 6; n++) {
+    assert.match(css, new RegExp(`--h${n}-font: var\\(--el-h${n}-font, ''\\), var\\(--el-font-heading\\);`), `H${n}`);
+    assert.match(settings, new RegExp(`id: el-h${n}-font[\\s\\S]*?quotes: true`), `H${n} quotes`);
+  }
+});
+
 test('palette pickers list every palette, per mode', () => {
   for (const p of PALETTES) assert.match(settings, new RegExp(`value: el-${p.mode}-${p.id}\\b`), p.id);
 });

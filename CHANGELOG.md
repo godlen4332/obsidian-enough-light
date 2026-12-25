@@ -2,6 +2,19 @@
 
 Every release of Enough Light, newest first. Each version has a GitHub release with `theme.css` and `manifest.json`.
 
+## 0.0.25 (2026-12-25)
+
+**Three readability fixes**
+
+- **Red buttons read on every palette** (#13). With "Use Obsidian's accent colour" on, the text on red Delete and
+  warning buttons, the Properties error marker and the Bases error badge could fall to 2.7:1 on dark palettes.
+  It now uses a colour chosen for each palette's red (at least 5.5:1).
+- **Bold stands out in pairing C** (#14). Without IBM Plex Mono installed, body text on the 600-weight palettes
+  (Espresso, Burgundy, Deep Butter) drew at the same weight as bold. A real 600 face is now bundled
+  (theme.css grows by about 23 KB).
+- **Clearing a heading's font no longer breaks it** (#11). Emptying an "H1 font" … "H6 font" box left that heading in
+  the body font. It now falls back to the pairing's heading font, and so does a font that isn't installed.
+
 ## 0.0.24 (2026-12-25)
 
 **Style Settings sideways scroll, second fix**

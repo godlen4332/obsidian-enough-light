@@ -26,12 +26,16 @@ body.theme-dark {
   --h4-color: var(--el-h4-custom, var(--el-h4));
   --h5-color: var(--el-h5-custom, var(--el-h5));
   --h6-color: var(--el-h6-custom, var(--el-h6));
-  --h1-font: var(--el-h1-font, var(--el-font-heading));
-  --h2-font: var(--el-h2-font, var(--el-font-heading));
-  --h3-font: var(--el-h3-font, var(--el-font-heading));
-  --h4-font: var(--el-h4-font, var(--el-font-heading));
-  --h5-font: var(--el-h5-font, var(--el-font-heading));
-  --h6-font: var(--el-h6-font, var(--el-font-heading));
+  /* 0.0.25 (#11): Style Settings writes a cleared font box as an empty value,
+     which beat the old fallback and left headings in the body font. The font
+     name is now quoted (quotes: true), so cleared = '' (matches no font) and
+     the pairing's heading font always follows as the next choice. */
+  --h1-font: var(--el-h1-font, ''), var(--el-font-heading);
+  --h2-font: var(--el-h2-font, ''), var(--el-font-heading);
+  --h3-font: var(--el-h3-font, ''), var(--el-font-heading);
+  --h4-font: var(--el-h4-font, ''), var(--el-font-heading);
+  --h5-font: var(--el-h5-font, ''), var(--el-font-heading);
+  --h6-font: var(--el-h6-font, ''), var(--el-font-heading);
 
   /* The note title is the page's H1. */
   --inline-title-color: var(--h1-color);

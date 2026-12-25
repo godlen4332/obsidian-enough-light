@@ -12,7 +12,8 @@ export const REQUIRED_FACES = {
   'Poppins': [[400, 'normal'], [700, 'normal'], [800, 'normal']],
   'Inter': [[400, 'normal'], [700, 'normal'], [800, 'normal']],
   'JetBrains Mono': [[400, 'normal'], [700, 'normal'], [800, 'normal'], [400, 'italic'], [700, 'italic'], [800, 'italic']],
-  'EL Mono C': [[400, 'normal'], [700, 'normal'], [400, 'italic'], [700, 'italic']],
+  // 600 (0.0.25, #14): the 600 palettes' body; bold (800) then lands on 700, a step above.
+  'EL Mono C': [[400, 'normal'], [600, 'normal'], [700, 'normal'], [400, 'italic'], [700, 'italic']],
 };
 
 // 0.0.20: Atkinson, Inter and JetBrains are variable (one face covers a weight
@@ -43,12 +44,13 @@ test('variable families ship one face per style; static ones one per weight', ()
 test('no unexpected faces (keeps the file small)', () => {
   const n = [...css.matchAll(/@font-face/g)].length;
   assert.equal(n, faces.length, 'every @font-face parsed');
-  assert.equal(n, 14, '4 variable families (7 faces) + Poppins 3 + EL Mono C 4 (see fetch-fonts.sh)');
+  assert.equal(n, 15, '4 variable families (7 faces) + Poppins 3 + EL Mono C 5 (see fetch-fonts.sh)');
 });
 
-// 0.0.20: variable fonts took theme.css from ~625 KB to under 500 KB. Keep it there.
-test('built theme.css stays within the size budget (≤ 500 KB)', () => {
-  assert.ok(css.length <= 500 * 1024, `${(css.length / 1024).toFixed(0)} KB`);
+// 0.0.20: variable fonts took theme.css from ~625 KB to under 500 KB. 0.0.25 added
+// EL Mono C 600 (~23 KB, #14), so the budget is 520 KB. Keep it there.
+test('built theme.css stays within the size budget (≤ 520 KB)', () => {
+  assert.ok(css.length <= 520 * 1024, `${(css.length / 1024).toFixed(0)} KB`);
 });
 
 test('no embedded family uses a Reserved Font Name (IBM Plex Mono reserves "Plex")', () => {

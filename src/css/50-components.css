@@ -52,3 +52,17 @@ body {
 .community-modal-readme {
   overflow-wrap: anywhere;
 }
+
+/* 0.0.25 · Text on red fills (#13). Obsidian uses the accent's text colour
+   here, which fails on red when "Use Obsidian's accent colour" is on. Use the
+   colour built for this palette's red instead (src/ui-colours.mjs onRed). */
+body button.mod-warning,
+body button.mod-destructive.mod-cta {
+  --text-color: var(--el-on-red);
+}
+body .cm-hmd-frontmatter .error-marker {
+  color: var(--el-on-red);
+}
+body .bases-toolbar .mod-error {
+  --flair-color: var(--el-on-red);
+}

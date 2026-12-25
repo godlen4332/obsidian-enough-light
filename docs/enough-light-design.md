@@ -83,7 +83,7 @@ weight range); Poppins and EL Mono C are static. `scripts/fetch-fonts.sh` rebuil
 | B | Poppins | JetBrains Mono |
 | C | Inter | EL Mono C (IBM Plex Mono, renamed: "Plex" is a Reserved Font Name) |
 
-Obsidian's own Appearance font fields still win when filled in. Size budget: `theme.css` ≤ 500 KB (test).
+Obsidian's own Appearance font fields still win when filled in. Size budget: `theme.css` ≤ 520 KB (test; raised from 500 in 0.0.25 for EL Mono C 600).
 
 ## 7. Coverage
 

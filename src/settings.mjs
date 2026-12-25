@@ -86,8 +86,9 @@ const headingSection = (n) => [
   {
     id: `el-h${n}-font`,
     title: `H${n} font`,
-    description: "Empty uses the pairing's font. Any other font shows only where it is installed.",
+    description: "One font name. Empty uses the pairing's font. Any other font shows only where it is installed; elsewhere the pairing's font is used.",
     type: 'variable-text',
+    quotes: true,
     default: '',
   },
   {

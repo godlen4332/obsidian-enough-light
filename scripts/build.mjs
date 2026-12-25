@@ -9,7 +9,7 @@ import { PALETTES } from '../src/palettes.mjs';
 import { onAccent } from '../src/contrast.mjs';
 import { SETTINGS, aboutItem } from '../src/settings.mjs';
 import { textVariants } from '../src/text-colours.mjs';
-import { uiColours, rgbTriplet } from '../src/ui-colours.mjs';
+import { uiColours, rgbTriplet, onRed } from '../src/ui-colours.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -55,6 +55,7 @@ export function paletteVars(p) {
     .filter(([k]) => !skip.has(k))
     .map(([k, v]) => `  --el-${kebab(k)}: ${v};`);
   lines.push(`  --el-on-accent: ${onAccent(p)};`);
+  lines.push(`  --el-on-red: ${onRed(p)};`);
   lines.push(`  --el-glow: ${p.glow};`);
   // Obsidian's eight named colours, placed for this palette (src/ui-colours.mjs).
   // Callouts, canvas and code read the hex (Obsidian 1.16). The -rgb form is kept for

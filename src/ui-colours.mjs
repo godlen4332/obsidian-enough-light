@@ -70,3 +70,15 @@ export function uiContrast(p) {
 
 /** "r, g, b", the form Obsidian's --color-*-rgb variables take (error/success backgrounds and snippets read these). */
 export const rgbTriplet = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+
+/**
+ * Text on a red fill (Delete confirm, warning buttons, error badges): the
+ * palette's text or page colour, whichever reads better on this palette's red.
+ * Why (0.0.25, #13): Obsidian puts --text-on-accent on red fills. With "Use
+ * Obsidian's accent colour" on, that is chosen from the accent, not the red,
+ * and white landed on the dark palettes' red at 2.65–2.84:1.
+ */
+export function onRed(p) {
+  const red = uiColours(p).red;
+  return contrast(p.text, red) >= contrast(p.bg, red) ? p.text : p.bg;
+}

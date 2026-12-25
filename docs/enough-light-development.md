@@ -38,5 +38,5 @@ What's next: `enough-light-roadmap.md` and the GitHub issues. Release history: `
 
 - Every palette passes the legibility bar (design §5), including named colours on every surface.
 - No `!important`, no ID selectors, no remote `url()`/`@import`, no colour literals in `src/css/`.
-- Every required font weight has a real face; `theme.css` ≤ 500 KB.
+- Every required font weight has a real face; `theme.css` ≤ 520 KB (500 until 0.0.25 added EL Mono C 600).
 - Style Settings items, samples and phone layouts keep their shape (see `test/build.test.mjs`).

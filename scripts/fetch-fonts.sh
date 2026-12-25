@@ -56,6 +56,8 @@ from_static poppins 'Poppins-Regular.ttf'   'Poppins' 400 normal
 from_static poppins 'Poppins-Bold.ttf'      'Poppins' 700 normal
 from_static poppins 'Poppins-ExtraBold.ttf' 'Poppins' 800 normal
 from_static ibmplexmono 'IBMPlexMono-Regular.ttf'    'IBM Plex Mono' 400 normal
+# 600 (0.0.25, #14): body weight of the 600 palettes; without it body drew at 700, the same as bold.
+from_static ibmplexmono 'IBMPlexMono-SemiBold.ttf'   'IBM Plex Mono' 600 normal
 from_static ibmplexmono 'IBMPlexMono-Bold.ttf'       'IBM Plex Mono' 700 normal
 from_static ibmplexmono 'IBMPlexMono-Italic.ttf'     'IBM Plex Mono' 400 italic
 from_static ibmplexmono 'IBMPlexMono-BoldItalic.ttf' 'IBM Plex Mono' 700 italic

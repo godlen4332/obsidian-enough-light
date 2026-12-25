@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { PALETTES } from '../src/palettes.mjs';
 import { contrast, BAR } from '../src/contrast.mjs';
 import { oklch } from '../src/oklch.mjs';
-import { UI_HUES, UI_SURFACES, UI_TINTS, uiColours, rgbTriplet, over } from '../src/ui-colours.mjs';
+import { UI_HUES, UI_SURFACES, UI_TINTS, uiColours, rgbTriplet, over, onRed } from '../src/ui-colours.mjs';
 import { buildCss } from '../scripts/build.mjs';
 
 const css = buildCss({ fonts: false });
@@ -99,4 +99,14 @@ test("quote callouts use muted text, not Obsidian's fixed grey", () => {
 
 test('over() composites in sRGB', () => {
   assert.equal(over('#ff0000', '#ffffff', 0.1), '#ffe6e6');
+});
+
+test('text on red fills clears 4.5:1 on every palette, and the CSS uses it (#13)', () => {
+  for (const p of PALETTES) {
+    const r = contrast(onRed(p), uiColours(p).red);
+    assert.ok(r >= BAR.text, `${p.id}: ${r.toFixed(2)}`);
+  }
+  const css = buildCss({ fonts: false });
+  assert.match(css, /--el-on-red: #[0-9a-f]{6};/);
+  assert.match(css, /body button\.mod-destructive\.mod-cta \{\s*--text-color: var\(--el-on-red\);/);
 });
