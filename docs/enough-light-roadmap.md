@@ -1,6 +1,6 @@
 # Enough Light — roadmap
 
-**Updated:** 2026-12-11 · **Current release:** 0.0.20 · Each open item is a GitHub issue (label `roadmap`).
+**Updated:** 2026-12-25 · **Current release:** 0.0.22 · Each open item is a GitHub issue (label `roadmap`).
 Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-development.md`.
 
 ## Done
@@ -12,13 +12,15 @@ Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-deve
 | 0.0.18 | Dark palettes no longer look alike: each has its own text colour and page shade |
 | 0.0.19 | Text-colour menus, *Stronger text*, switches to turn off text glow and raised letters |
 | 0.0.20 | Obsidian's eight named colours set per palette (callouts, code, canvas readable everywhere); variable fonts (625 → 482 KB); contributor docs and changelog (#1) |
+| 0.0.21 | Compact layout for small phone screens under 500px (folding-phone outer screen): smaller text and title, tighter Properties, empty properties hidden; Layout settings |
+| 0.0.22 | Style Settings no longer scrolls sideways on iPhone (long font names in the Fonts dropdown) |
 
 ## Next
 
 Ordered by value. Most are checks by eye first; a theme change follows only if the check finds something.
 
 1. **Live in it** for 2–3 days, day and night (#2).
-2. **iPhone**: weight, glow on Retina, sidebar text, 0.0.20 colours (#3).
+2. **iPhone**: weight, glow on Retina, sidebar text, 0.0.20 colours (#3). Small-screen layout and the Style Settings fix confirmed working or pending on the Duo.
 3. **Long reading**: 10 minutes, then judge fatigue (#4).
 4. **Everything besides body text**: links, tags, tables, toolbar, sidebar, file list; callouts and code in real notes (#5).
 5. **In-between body weight**: 500 / 525 vs 600, now possible with variable fonts (#6).
