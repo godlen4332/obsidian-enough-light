@@ -1,6 +1,6 @@
 # Enough Light — roadmap
 
-**Updated:** 2026-12-25 · **Current release:** 0.0.22 · Each open item is a GitHub issue (label `roadmap`).
+**Updated:** 2026-12-25 · **Current release:** 0.0.25 · Each open item is a GitHub issue (label `roadmap`).
 Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-development.md`.
 
 ## Done
@@ -14,6 +14,8 @@ Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-deve
 | 0.0.20 | Obsidian's eight named colours set per palette (callouts, code, canvas readable everywhere); variable fonts (625 → 482 KB); contributor docs and changelog (#1) |
 | 0.0.21 | Compact layout for small phone screens under 500px (folding-phone outer screen): smaller text and title, tighter Properties, empty properties hidden; Layout settings |
 | 0.0.22 | Style Settings no longer scrolls sideways on iPhone (long font names in the Fonts dropdown) |
+| 0.0.24 | Second sideways-scroll fix: theme rows clip, and the Style Settings page can't scroll sideways on phones (0.0.23 failed its checks, never released) |
+| 0.0.25 | Red buttons readable on every palette (#13), pairing C bold distinct (EL Mono C 600, #14), cleared heading font falls back (#11) |
 
 ## Next
 
@@ -29,7 +31,9 @@ Ordered by value. Most are checks by eye first; a theme change follows only if t
 8. **Colour-vision check** on heading families and named colours (#9).
 9. **PDF export**: glow, raised letters and paper colour in print (#10).
 
-Also open: possible empty per-heading font bug (#11); ideas backlog (#12); text on red buttons with the Obsidian-accent toggle (#13); EL Mono C weights in pairing C (#14).
+Also open: ideas backlog (#12). Fixed in 0.0.25: #11, #13, #14.
+
+**Obsidian 1.16 follow-ups (reviewed 2026-12-25):** footnote labels pick up the text glow; the phone number stepper is a fixed iOS grey; an "off" toggle uses the muted colour; callouts got a new border, padding and content indent (check the Note Toolbar band). Could use: `--page-side-padding` for the small-screen layout, `--font-weight-adjustment`.
 
 ## Outside the theme
 
