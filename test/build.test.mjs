@@ -14,6 +14,10 @@ test('has a Style Settings block for enough-light', () => {
   assert.doesNotMatch(settings, /\t/, 'YAML must not contain tabs');
 });
 
+test('theme dropdowns clip long option text, so the panel never scrolls sideways on iPhone (0.0.22)', () => {
+  assert.match(css, /\.style-settings-container \.setting-item\[data-id\^="el-"\] select\.dropdown \{\s*overflow: hidden;/);
+});
+
 test('palette pickers list every palette, per mode', () => {
   for (const p of PALETTES) assert.match(settings, new RegExp(`value: el-${p.mode}-${p.id}\\b`), p.id);
 });

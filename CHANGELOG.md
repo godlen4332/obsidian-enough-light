@@ -2,6 +2,13 @@
 
 Every release of Enough Light, newest first. Each version has a GitHub release with `theme.css` and `manifest.json`.
 
+## 0.0.22 (2026-12-25)
+
+**Style Settings no longer scrolls sideways on iPhone**
+
+- **Settings → Style Settings → Enough Light** fits the screen on iPhone. The long font names in the Fonts
+  dropdown made the whole panel scroll sideways; a name too long for the box now ends in "…".
+
 ## 0.0.21 (2026-12-23)
 
 **A compact layout for small phone screens**

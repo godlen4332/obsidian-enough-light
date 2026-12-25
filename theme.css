@@ -1,4 +1,4 @@
-/* Enough Light 0.0.21 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
+/* Enough Light 0.0.22 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
 
 /* Bundled fonts, embedded below under the SIL Open Font License 1.1 (https://openfontlicense.org).
    Full licence texts: https://github.com/godlen4332/obsidian-enough-light/tree/master/fonts/licenses
@@ -17,7 +17,7 @@ settings:
   - id: el-about
     type: info-text
     markdown: true
-    description: 'Enough Light 0.0.21 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
+    description: 'Enough Light 0.0.22 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
   - id: el-palettes
     title: Palettes
     type: heading
@@ -2275,6 +2275,16 @@ body.theme-dark.el-ombre-headings .style-settings-markdown :is(.el-hp-1, .el-hp-
 
 /* One-level sample inside each H section: a single line, same styling. */
 .style-settings-markdown .el-hp-solo { padding: 8px 14px; }
+
+/* 0.0.22 · No sideways scroll on iPhone (Sean, 2026-12-25). Obsidian sizes each
+   dropdown to its longest option ("D — Atkinson Hyperlegible Next (default)"
+   is ~580px at a large text size). The box shrinks to the screen, but iOS
+   WebKit still counts the unclipped option text as scrollable width, so the
+   whole Enough Light panel scrolled sideways. Clip the text inside the box. */
+.style-settings-container .setting-item[data-id^="el-"] select.dropdown {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* 0.0.12 · Palette picker + its samples read as ONE card (Sean, option 1).
    Obsidian draws every setting as its own card (.setting-item: border,
