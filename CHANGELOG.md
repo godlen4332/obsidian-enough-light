@@ -2,13 +2,14 @@
 
 Every release of Enough Light, newest first. Each version has a GitHub release with `theme.css` and `manifest.json`.
 
-## 0.0.23 (2026-12-25)
+## 0.0.24 (2026-12-25)
 
 **Style Settings sideways scroll, second fix**
 
-- 0.0.22 was not enough on a real iPhone. Obsidian 1.16's new swipe-able settings pages let Style Settings' hidden
-  colour pickers widen the page. Closed pickers are now kept out of the way, each Enough Light row clips its own
-  width, and the Style Settings page on a phone can no longer scroll sideways.
+(The 0.0.23 tag failed its checks and was never released.)
+
+- 0.0.22 was not enough on a real iPhone. Each Enough Light row now clips its own width, and the Style Settings
+  page on a phone can no longer scroll sideways.
 
 ## 0.0.22 (2026-12-25)
 

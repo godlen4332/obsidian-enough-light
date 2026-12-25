@@ -1,4 +1,4 @@
-/* Enough Light 0.0.23 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
+/* Enough Light 0.0.24 — a calm, legible Obsidian theme. Built file: edit src/, not this. */
 
 /* Bundled fonts, embedded below under the SIL Open Font License 1.1 (https://openfontlicense.org).
    Full licence texts: https://github.com/godlen4332/obsidian-enough-light/tree/master/fonts/licenses
@@ -17,7 +17,7 @@ settings:
   - id: el-about
     type: info-text
     markdown: true
-    description: 'Enough Light 0.0.23 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
+    description: 'Enough Light 0.0.24 · [What''s new](https://github.com/godlen4332/obsidian-enough-light/releases) · [README](https://github.com/godlen4332/obsidian-enough-light#readme)'
   - id: el-palettes
     title: Palettes
     type: heading
@@ -2285,7 +2285,7 @@ body.theme-dark.el-ombre-headings .style-settings-markdown :is(.el-hp-1, .el-hp-
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* 0.0.23 · Still scrolled on the real phone (Sean, 2026-12-25): iOS draws a
+/* 0.0.24 · Still scrolled on the real phone (Sean, 2026-12-25): iOS draws a
    native menu button that may ignore overflow on the select itself. Clip
    sideways at the row and its control too. overflow-x: clip (not hidden)
    leaves vertical overflow alone and creates no scroll box. */
@@ -2295,17 +2295,9 @@ body.theme-dark.el-ombre-headings .style-settings-markdown :is(.el-hp-1, .el-hp-
   max-width: 100%;
   overflow-x: clip;
 }
-/* 0.0.23 · Obsidian 1.16 gives the phone settings page `will-change:
-   transform` (for its new swipe). That turns the page into the frame for
-   position: fixed children, so Style Settings' hidden colour pickers (two per
-   colour setting, ~40 for Enough Light, placed by screen position at start-up)
-   now count as page content and can push it wider than the screen. Park
-   closed pickers at the corner (an open one is placed by Pickr as before), and
-   never let the Style Settings page scroll sideways. */
-.modal.mod-settings .vertical-tab-content:has(.style-settings-container) .pcr-app:not(.visible) {
-  left: 0 !important;
-  top: 0 !important;
-}
+/* 0.0.24 · Never let the Style Settings page scroll sideways on a phone,
+   whatever inside it turns out too wide (Obsidian 1.16 changed how phone
+   settings pages slide). */
 .is-phone .modal.mod-settings .vertical-tab-content:has(.style-settings-container) {
   overflow-x: hidden;
 }

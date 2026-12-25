@@ -18,9 +18,8 @@ test('theme dropdowns clip long option text, so the panel never scrolls sideways
   assert.match(css, /\.style-settings-container \.setting-item\[data-id\^="el-"\] select\.dropdown \{\s*overflow: hidden;/);
 });
 
-test('Style Settings page cannot scroll sideways on phones (0.0.23)', () => {
+test('Style Settings page cannot scroll sideways on phones (0.0.24)', () => {
   assert.match(css, /\.setting-item\[data-id\^="el-"\] \.setting-item-control \{[^}]*overflow-x: clip;/);
-  assert.match(css, /\.pcr-app:not\(\.visible\) \{\s*left: 0 !important;/);
   assert.match(css, /\.is-phone \.modal\.mod-settings \.vertical-tab-content:has\(\.style-settings-container\) \{\s*overflow-x: hidden;/);
 });
 
