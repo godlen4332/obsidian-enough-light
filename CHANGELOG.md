@@ -2,6 +2,16 @@
 
 Every release of Enough Light, newest first. Each version has a GitHub release with `theme.css` and `manifest.json`.
 
+## 0.0.26 (2026-12-28)
+
+**Empty properties show on the small screen again**
+
+- On a narrow phone screen (under 500px, such as a folding phone's outer screen) empty properties were hidden, so a
+  blank field a template asks for, like a daily note's summary, could not be seen or filled. Every property now
+  shows by default, and plugins such as Pretty Properties keep deciding what to hide.
+- To hide empty properties anyway: Style Settings → Enough Light → Layout → **Small screen: hide empty properties**.
+  The old "show empty properties" switch is gone.
+
 ## 0.0.25 (2026-12-25)
 
 **Three readability fixes**

@@ -9,7 +9,7 @@ body.is-phone .callout[data-callout="note-toolbar"] { --cg-nt-item-font-size: 1e
    Small screen — a phone narrower than 500px (the outer screen of a folding
    iPhone; Sean, 2026-12-23: text too big, properties ate the screen). The
    big screen and ordinary phone layouts are untouched. Style Settings:
-   el-small-off, el-small-text, el-small-title, el-small-show-empty.
+   el-small-off, el-small-text, el-small-title, el-small-hide-empty.
    -------------------------------------------------------------------------- */
 @media (max-width: 499.98px) {
   /* Text: Obsidian sizes phone notes from --font-preferred-size, which is
@@ -37,9 +37,12 @@ body.is-phone .callout[data-callout="note-toolbar"] { --cg-nt-item-font-size: 1e
     margin-bottom: var(--size-4-1);
   }
 
-  /* Empty properties hidden (an empty text, list or number field). One that
-     is being edited stays, so a newly added property can still be filled. */
-  body.is-phone:not(.el-small-off):not(.el-small-show-empty) .metadata-property:not(:focus-within):is(
+  /* Empty properties hidden only when chosen (an empty text, list or number
+     field). Off by default since 0.0.26: hiding by default hid blank fields a
+     note template asks to be filled (a daily note's summary), and it overrode
+     property plugins that already choose what to hide. One that is being
+     edited stays, so a newly added property can still be filled. */
+  body.is-phone.el-small-hide-empty:not(.el-small-off) .metadata-property:not(:focus-within):is(
     :has(.metadata-input-longtext:empty),
     :has(.multi-select-container):not(:has(.multi-select-pill)),
     :has(input.metadata-input-number:placeholder-shown)

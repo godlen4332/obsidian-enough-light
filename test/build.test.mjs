@@ -265,3 +265,10 @@ test('text colour menus and switches exist, and each choice has a rule per palet
   assert.match(css, /body\.el-text-glow-off \{ --el-text-glow: 0 0 0 transparent; \}/);
   assert.match(css, /body\.el-raise-off \{ --el-raise: 0 0 0 transparent; \}/);
 });
+
+test('small screen shows empty properties unless the reader opts to hide them (0.0.26)', () => {
+  // Hiding by default hid a daily note's blank summary on a folding phone's outer screen.
+  assert.match(css, /body\.is-phone\.el-small-hide-empty:not\(\.el-small-off\) \.metadata-property/);
+  assert.ok(!css.includes('el-small-show-empty'), 'old opt-out class is gone');
+  assert.match(css, /id: el-small-hide-empty\n/);
+});

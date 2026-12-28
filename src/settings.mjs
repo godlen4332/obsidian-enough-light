@@ -202,9 +202,9 @@ export const SETTINGS = {
       step: 0.05,
     },
     {
-      id: 'el-small-show-empty',
-      title: 'Small screen: show empty properties',
-      description: 'Off: empty properties are hidden to save space. Edit them on the big screen, or turn this on.',
+      id: 'el-small-hide-empty',
+      title: 'Small screen: hide empty properties',
+      description: 'On: empty properties are hidden to save space (the one you are typing in stays). Off: every property shows, so a blank one like a summary can be filled in.',
       type: 'class-toggle',
       default: false,
     },

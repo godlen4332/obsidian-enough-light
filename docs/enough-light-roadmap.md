@@ -1,6 +1,6 @@
 # Enough Light — roadmap
 
-**Updated:** 2026-12-25 · **Current release:** 0.0.25 · Each open item is a GitHub issue (label `roadmap`).
+**Updated:** 2026-12-28 · **Current release:** 0.0.26 · Each open item is a GitHub issue (label `roadmap`).
 Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-development.md`.
 
 ## Done
@@ -16,6 +16,7 @@ Release details: `../CHANGELOG.md`. How to work on the theme: `enough-light-deve
 | 0.0.22 | Style Settings no longer scrolls sideways on iPhone (long font names in the Fonts dropdown) |
 | 0.0.24 | Second sideways-scroll fix: theme rows clip, and the Style Settings page can't scroll sideways on phones (0.0.23 failed its checks, never released) |
 | 0.0.25 | Red buttons readable on every palette (#13), pairing C bold distinct (EL Mono C 600, #14), cleared heading font falls back (#11) |
+| 0.0.26 | Small screen shows empty properties by default (a daily note's summary was hidden); hiding is now an opt-in Layout switch |
 
 ## Next
 
